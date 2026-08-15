@@ -26,7 +26,7 @@ planta é esta:
 
 ```mermaid
 erDiagram
-    USER ||--|| BLOG_AUTHOR : "perfil (1:1)"
+    ACCOUNTS_USER ||--|| BLOG_AUTHOR : "perfil (1:1)"
     BLOG_AUTHOR ||--o{ BLOG_POST : "escreve (1:N)"
     BLOG_POST ||--o{ BLOG_COMMENT : "recebe (1:N)"
     BLOG_POST }o--o{ BLOG_TAG : "marcado com (N:N)"
@@ -336,14 +336,16 @@ class Author(models.Model):
    imports no meio do arquivo.
 
 Por que um modelo separado do `User`? Porque autenticação e perfil público são
-responsabilidades diferentes: senha e email ficam no `User` do Django; `bio` e
-`website` ficam aqui. `OneToOneField` amarra os dois: **um** usuário tem **um**
-perfil, e `related_name="author_profile"` cria o caminho de volta —
-`user.author_profile`.
+responsabilidades diferentes: senha, e-mail e permissões ficam no
+`accounts.User` que você criou na página anterior; `bio` e `website` ficam aqui.
+`OneToOneField` amarra os dois: **um** usuário tem **um** perfil, e
+`related_name="author_profile"` cria o caminho de volta — `user.author_profile`.
 
 !!! note "`settings.AUTH_USER_MODEL`, nunca `User` direto"
-    Aponte sempre para a *configuração*, não para a classe. Se um dia o projeto
-    trocar por um usuário customizado, nada aqui muda.
+    Aponte sempre para a *configuração*, não para a classe. É o que faz este
+    código continuar valendo depois da troca que você fez em
+    **[Usuário customizado](custom-user.md)** — e o que o mantém válido se o
+    projeto trocar de novo.
 
 ## Passo 3 — `Post`: o modelo central
 

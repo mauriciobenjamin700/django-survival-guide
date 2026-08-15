@@ -7,6 +7,12 @@
     A custom user model is exactly that: Django's badge with the fields your
     project needs.
 
+!!! tip "Just want the step by step?"
+    This page is the full reference — both approaches, the admin, the edge
+    cases. The **guided walkthrough**, with the commands in order, lives in the
+    tutorial: **[Custom user model](../tutorial/custom-user.md)**. It's the page
+    the example project follows.
+
 ## Use case
 
 The `User` that ships with Django is great, but sooner or later you want to store

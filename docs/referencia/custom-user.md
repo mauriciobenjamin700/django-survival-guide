@@ -7,6 +7,12 @@
     O modelo de usuário customizado é isso: o crachá do Django com os campos que
     o seu projeto precisa.
 
+!!! tip "Só quer o passo a passo?"
+    Esta página é a referência completa — as duas abordagens, o admin, os casos
+    de borda. O **passo a passo guiado**, com os comandos na ordem, está no
+    tutorial: **[Usuário customizado](../tutorial/custom-user.md)**. É a página
+    que o projeto de exemplo segue.
+
 ## Caso de uso
 
 O `User` que vem com o Django é ótimo, mas cedo ou tarde você quer guardar algo a

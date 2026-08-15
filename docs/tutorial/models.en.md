@@ -26,7 +26,7 @@ is this:
 
 ```mermaid
 erDiagram
-    USER ||--|| BLOG_AUTHOR : "profile (1:1)"
+    ACCOUNTS_USER ||--|| BLOG_AUTHOR : "profile (1:1)"
     BLOG_AUTHOR ||--o{ BLOG_POST : "writes (1:N)"
     BLOG_POST ||--o{ BLOG_COMMENT : "receives (1:N)"
     BLOG_POST }o--o{ BLOG_TAG : "labelled with (N:N)"
@@ -339,14 +339,15 @@ class Author(models.Model):
    block halfway down the file.
 
 Why a model separate from `User`? Because authentication and public profile are
-different responsibilities: password and email stay on Django's `User`; `bio` and
-`website` live here. `OneToOneField` ties the two: **one** user has **one**
-profile, and `related_name="author_profile"` creates the way back —
-`user.author_profile`.
+different responsibilities: password, email and permissions stay on the
+`accounts.User` you created on the previous page; `bio` and `website` live here.
+`OneToOneField` ties the two: **one** user has **one** profile, and
+`related_name="author_profile"` creates the way back — `user.author_profile`.
 
 !!! note "`settings.AUTH_USER_MODEL`, never `User` directly"
-    Always point at the *setting*, not the class. If the project ever swaps in a
-    custom user, nothing here changes.
+    Always point at the *setting*, not the class. It's what keeps this code
+    valid after the swap you did in **[Custom user model](custom-user.md)** — and
+    what keeps it valid if the project swaps again.
 
 ## Step 3 — `Post`: the central model
 

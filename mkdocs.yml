@@ -102,6 +102,7 @@ plugins:
             Juntando com Django: Putting it together with Django
             Tutorial - Guia do usuário: Tutorial - User Guide
             Configurando o projeto: Setting up the project
+            Usuário customizado: Custom user model
             Modelos e o ORM: Models and the ORM
             Relações a fundo: Relationships in depth
             Migrações: Migrations
@@ -213,6 +214,7 @@ nav:
       - Dinamismo com HTMX, Alpine e partials: frontend/htmx.md
   - Tutorial - Guia do usuário:
       - Configurando o projeto: tutorial/project-setup.md
+      - Usuário customizado: tutorial/custom-user.md
       - Modelos e o ORM: tutorial/models.md
       - Relações a fundo: tutorial/relationships.md
       - Migrações: tutorial/migrations.md

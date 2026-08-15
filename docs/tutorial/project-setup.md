@@ -313,5 +313,7 @@ Deve responder `System check identified no issues (0 silenced).`
 - `name` é o caminho de importação; `label` é o apelido curto das tabelas.
 - `manage.py check` é a forma rápida de validar a configuração antes de seguir.
 
-Agora que o esqueleto está de pé, vamos modelar os dados em
-**[Modelos e o ORM](models.md)**.
+Agora que o esqueleto está de pé, falta **uma decisão com prazo de validade**
+antes de criar qualquer tabela: quem é o usuário do projeto. É a página
+**[Usuário customizado](custom-user.md)** — cinco minutos que evitam o pega-ratão
+mais caro do Django.

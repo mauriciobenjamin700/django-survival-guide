@@ -12,7 +12,11 @@
     project by [mkdocstrings](https://mkdocstrings.github.io/). Living proof that
     well-written docstrings become documentation for free.
 
-## Models
+## Models — user
+
+::: apps.accounts.models
+
+## Models — blog
 
 ::: apps.blog.models
 

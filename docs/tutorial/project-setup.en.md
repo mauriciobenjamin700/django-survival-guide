@@ -315,5 +315,7 @@ It should answer `System check identified no issues (0 silenced).`
 - `manage.py check` is the quick way to validate the configuration before moving
   on.
 
-Now that the skeleton is standing, let's model the data in
-**[Models and the ORM](models.md)**.
+Now that the skeleton is standing, one **decision with an expiry date** comes
+before any table: who the project's user is. That's the
+**[Custom user model](custom-user.md)** page — five minutes that avoid Django's
+most expensive gotcha.
