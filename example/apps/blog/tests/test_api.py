@@ -34,6 +34,50 @@ def test_api_create_requires_auth() -> None:
 
 
 @pytest.mark.django_db
+def test_api_rejects_a_too_short_comment(
+    user: AbstractUser,
+    published_post: Post,
+) -> None:
+    """Field-level validation answers 400 and names the offending field."""
+    client = APIClient()
+    client.force_authenticate(user=user)
+    response = client.post(
+        "/api/comments/",
+        {
+            "post": published_post.pk,
+            "author_name": "Reader",
+            "email": "reader@example.com",
+            "body": "ok",
+        },
+        format="json",
+    )
+    assert response.status_code == 400
+    assert response.json() == {"body": ["Comment is too short."]}
+
+
+@pytest.mark.django_db
+def test_api_accepts_a_valid_comment(
+    user: AbstractUser,
+    published_post: Post,
+) -> None:
+    """A long enough comment is created, unapproved until a moderator acts."""
+    client = APIClient()
+    client.force_authenticate(user=user)
+    response = client.post(
+        "/api/comments/",
+        {
+            "post": published_post.pk,
+            "author_name": "Reader",
+            "email": "reader@example.com",
+            "body": "Great post, thanks!",
+        },
+        format="json",
+    )
+    assert response.status_code == 201
+    assert response.json()["is_approved"] is False
+
+
+@pytest.mark.django_db
 def test_api_authenticated_user_creates_post(user: AbstractUser, author) -> None:
     """An authenticated author can create a post through the API."""
     client = APIClient()

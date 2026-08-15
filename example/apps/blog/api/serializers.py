@@ -46,6 +46,26 @@ class CommentSerializer(serializers.ModelSerializer):
         ]
         read_only_fields = ["is_approved", "created_at"]
 
+    def validate_body(self, value: str) -> str:
+        """Reject comments too short to say anything.
+
+        Field-level validation is the serializer's counterpart to a form's
+        ``clean_<field>``: it runs during ``is_valid()``, and raising here turns
+        into a ``400`` response with the message filed under ``body``.
+
+        Args:
+            value: The submitted comment text.
+
+        Returns:
+            The text, unchanged, when it is long enough.
+
+        Raises:
+            ValidationError: If the text has fewer than 5 visible characters.
+        """
+        if len(value.strip()) < 5:
+            raise serializers.ValidationError("Comment is too short.")
+        return value
+
 
 class PostSerializer(serializers.ModelSerializer):
     """Serialize a :class:`~apps.blog.models.Post`.

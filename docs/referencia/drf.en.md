@@ -164,6 +164,12 @@ class CommentSerializer(serializers.ModelSerializer):
 | `clean_<field>()` | `validate_<field>(self, value)` |
 | `clean()` | `validate(self, attrs)` |
 
+!!! tip "The field-level half of this runs in the example project"
+    `validate_body` above is the method that lives in
+    `apps/blog/api/serializers.py`, errors and all. The walkthrough — what the
+    `400` body looks like, why the method has to return the value — is in
+    **[REST API with DRF](../advanced/drf.md#what-goes-in-validation)**.
+
 ### Types of viewset
 
 | Class | What it delivers |

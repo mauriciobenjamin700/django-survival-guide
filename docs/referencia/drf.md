@@ -148,7 +148,7 @@ class CommentSerializer(serializers.ModelSerializer):
     def validate_body(self, value: str) -> str:
         """Validate one field: reject too-short comments."""
         if len(value.strip()) < 5:
-            raise serializers.ValidationError("Comentário curto demais.")
+            raise serializers.ValidationError("Comment is too short.")
         return value
 
     def validate(self, attrs: dict) -> dict:
@@ -162,6 +162,12 @@ class CommentSerializer(serializers.ModelSerializer):
 | --- | --- |
 | `clean_<campo>()` | `validate_<campo>(self, value)` |
 | `clean()` | `validate(self, attrs)` |
+
+!!! tip "A metade por campo disso roda no projeto de exemplo"
+    O `validate_body` acima é o método que existe em
+    `apps/blog/api/serializers.py`, erros e tudo. O passo a passo — como fica o
+    corpo do `400`, por que o método precisa devolver o valor — está em
+    **[API REST com DRF](../advanced/drf.md#o-que-entra-validacao)**.
 
 ### Tipos de viewset
 
