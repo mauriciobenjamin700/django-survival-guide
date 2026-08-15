@@ -113,6 +113,7 @@ plugins:
             Templates: Templates
             Formulários: Forms
             Autenticação: Authentication
+            Código compartilhado entre apps: Shared code between apps
             Paginação: Pagination
             Mensagens ao usuário: User messages
             Guia avançado: Advanced Guide
@@ -227,6 +228,7 @@ nav:
       - Paginação: tutorial/pagination.md
       - Mensagens ao usuário: tutorial/messages.md
       - Autenticação: tutorial/authentication.md
+      - Código compartilhado entre apps: tutorial/shared-code.md
   - Guia avançado:
       - API REST com DRF: advanced/drf.md
       - "DRF a fundo: auth, throttling, versioning e nested": advanced/drf-advanced.md
@@ -247,6 +249,7 @@ nav:
       - Cache: referencia/cache.md
       - Campos customizados: referencia/custom-fields.md
       - Chaves primárias compostas: referencia/composite-keys.md
+      - Código compartilhado entre apps: referencia/shared-code.md
       - Configuração, ambientes e segredos (12-factor): referencia/config-ambientes.md
       - Consumindo APIs externas (requests/httpx): referencia/external-apis.md
       - Content Security Policy (CSP): referencia/csp.md

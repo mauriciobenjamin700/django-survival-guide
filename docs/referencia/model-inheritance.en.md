@@ -431,4 +431,7 @@ async def list_titles() -> list[str]:
 
 To tune the `ordering`, `indexes` and `constraints` seen here, check
 **[Meta options](models-meta.md)**; to master the `filter`/`annotate` that
-QuerySets chain, see the **[QuerySet API](querysets-api.md)**.
+QuerySets chain, see the **[QuerySet API](querysets-api.md)**. And to decide
+**where** that abstract base lives — along with mixins, template tags and
+everything else several apps use — see
+**[Shared code between apps](shared-code.md)**.

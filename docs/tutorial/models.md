@@ -455,6 +455,13 @@ Destaques:
 - **`indexes`** — um índice no banco para ordenar por `published_at` rápido.
 - **`@property is_published`** — lógica de domínio junto do modelo, tipada.
 
+!!! note "Reparou que o `if not self.slug` apareceu de novo?"
+    É a segunda vez — a `Tag` já tinha o mesmo trecho, e os carimbos de data
+    também vão se repetir no `Comment`. Deixe repetido por enquanto: no fim do
+    tutorial, a página
+    **[Código compartilhado entre apps](shared-code.md)** recolhe tudo isso em
+    classes base que qualquer app herda.
+
 ### As três relações, lado a lado
 
 Os recortes abaixo **já estão** no código que você colou — são as três linhas de

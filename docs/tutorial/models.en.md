@@ -457,6 +457,13 @@ Highlights:
 - **`indexes`** — a database index so ordering by `published_at` is fast.
 - **`@property is_published`** — domain logic next to the model, typed.
 
+!!! note "Noticed `if not self.slug` showing up again?"
+    That is the second time — `Tag` already had the same block, and the
+    timestamps are about to repeat on `Comment` too. Leave the duplication for
+    now: at the end of the tutorial, the page
+    **[Shared code between apps](shared-code.md)** collects all of it into base
+    classes any app can inherit.
+
 ### The three relationships, side by side
 
 The excerpts below are **already** in the code you pasted — the three

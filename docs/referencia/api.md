@@ -12,6 +12,22 @@
     pelo [mkdocstrings](https://mkdocstrings.github.io/). É a prova viva de que
     docstrings bem escritas viram documentação de graça.
 
+## Código compartilhado — models
+
+::: apps.core.models
+
+## Código compartilhado — querysets
+
+::: apps.core.querysets
+
+## Código compartilhado — mixins
+
+::: apps.core.mixins
+
+## Código compartilhado — template tags
+
+::: apps.core.templatetags.core_extras
+
 ## Models — usuário
 
 ::: apps.accounts.models

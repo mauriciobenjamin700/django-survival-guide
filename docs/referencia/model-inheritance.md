@@ -430,4 +430,7 @@ async def list_titles() -> list[str]:
 
 Para ajustar `ordering`, `indexes` e `constraints` que aparecem aqui, veja
 **[Meta options](models-meta.md)**; para dominar `filter`/`annotate` que os
-QuerySets encadeiam, veja a **[API de QuerySets](querysets-api.md)**.
+QuerySets encadeiam, veja a **[API de QuerySets](querysets-api.md)**. E para
+decidir **onde** essa base abstrata mora — junto com mixins, template tags e o
+resto do que vários apps usam —, veja
+**[Código compartilhado entre apps](shared-code.md)**.

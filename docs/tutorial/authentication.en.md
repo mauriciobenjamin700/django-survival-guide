@@ -156,5 +156,6 @@ class PostDeleteView(PermissionRequiredMixin, DeleteView):
 - Protect CBVs with `LoginRequiredMixin` (always first in the inheritance).
 - Passwords are hashed; use `create_user`/`check_password` and `get_user_model()`.
 
-You've completed the **Tutorial**! You have a complete, typed, object-oriented blog.
-Now let's expose those same data as a **[REST API with DRF](../advanced/drf.md)**.
+One last step before the blog is really finished: look back and collect what you
+ended up writing twice. That is the page
+**[Shared code between apps](shared-code.md)**.
