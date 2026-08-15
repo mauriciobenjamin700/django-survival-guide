@@ -11,6 +11,11 @@ in real Django projects:
 
 Every field is explicit and every model exposes ``__str__`` and, where it maps
 to a page, ``get_absolute_url`` so templates and the admin stay clean.
+
+What is *not* here are the parts no blog owns: timestamps and slug generation
+come from the abstract bases in :mod:`apps.core.models`, and the date filters
+from :class:`~apps.core.querysets.TimeStampedQuerySet`. The blog only declares
+what makes it a blog.
 """
 
 from typing import Any
@@ -20,7 +25,9 @@ from django.db import models
 from django.db.models import QuerySet
 from django.urls import reverse
 from django.utils import timezone
-from django.utils.text import slugify
+
+from apps.core.models import SluggedModel, TimeStampedModel
+from apps.core.querysets import TimeStampedQuerySet
 
 
 class Author(models.Model):
@@ -62,19 +69,22 @@ class Author(models.Model):
         return self.display_name
 
 
-class Tag(models.Model):
+class Tag(SluggedModel):
     """A free-form label used to group related posts.
+
+    The slug and the code that fills it come from :class:`SluggedModel`; the
+    inherited ``slug_source`` default already points at ``name``, so the tag
+    reaches its page as ``/tags/django/`` without a line of its own.
 
     Attributes:
         name (str): The label as a human types it, unique across tags.
-        slug (str): URL-safe version of ``name``, derived on save when left
-            blank, so a tag reaches its page as ``/tags/django/``.
+        slug (str): Inherited from :class:`SluggedModel`; derived from ``name``
+            on the first save when left blank.
         posts (QuerySet[Post]): Reverse accessor for the tagged posts, created
             by ``Post.tags``'s ``related_name``.
     """
 
     name = models.CharField(max_length=40, unique=True)
-    slug = models.SlugField(max_length=50, unique=True, blank=True)
 
     class Meta:
         db_table = "blog_tag"
@@ -86,20 +96,15 @@ class Tag(models.Model):
         """Return the tag name."""
         return self.name
 
-    def save(self, *args: Any, **kwargs: Any) -> None:
-        """Populate ``slug`` from ``name`` on first save when left blank.
 
-        Args:
-            *args: Positional arguments forwarded to ``Model.save``.
-            **kwargs: Keyword arguments forwarded to ``Model.save``.
-        """
-        if not self.slug:
-            self.slug = slugify(self.name)
-        super().save(*args, **kwargs)
+class PostQuerySet(TimeStampedQuerySet["Post"]):
+    """Custom queryset exposing reusable, chainable filters.
 
-
-class PostQuerySet(models.QuerySet["Post"]):
-    """Custom queryset exposing reusable, chainable filters."""
+    Inheriting from :class:`~apps.core.querysets.TimeStampedQuerySet` adds the
+    date-based filters every timestamped model shares, so this class only holds
+    what is specific to posts. The two levels compose:
+    ``Post.objects.published().newest_first()``.
+    """
 
     def published(self) -> "PostQuerySet":
         """Return only posts whose status is published.
@@ -122,20 +127,26 @@ class PostQuerySet(models.QuerySet["Post"]):
         return self.published().filter(tags__slug=slug)
 
 
-class Post(models.Model):
+class Post(TimeStampedModel, SluggedModel):
     """A blog post authored by an :class:`Author` and labelled with tags.
 
+    Two abstract bases carry the parts a post shares with the rest of the
+    project: :class:`TimeStampedModel` brings ``created_at``/``updated_at`` and
+    :class:`SluggedModel` brings ``slug`` plus the code that fills it. Pointing
+    ``slug_source`` at ``title`` is all the configuration the base needs.
+
     Attributes:
+        slug_source (str): Field the inherited slug is derived from.
         title (str): The headline, shown in listings and as the page title.
-        slug (str): URL-safe version of ``title``, derived on save when blank.
-            Unique, because it identifies the post in its URL.
+        slug (str): Inherited from :class:`SluggedModel`; derived from ``title``
+            on the first save. Unique, because it identifies the post in its URL.
         author (Author): The profile that wrote the post. Deleting the author
             deletes their posts.
         body (str): The post content, unbounded text.
         tags (QuerySet[Tag]): Labels attached to the post; may be empty.
         status (Status): Publication state — ``DRAFT`` or ``PUBLISHED``.
-        created_at (datetime): Stamped once, at creation.
-        updated_at (datetime): Refreshed on every save.
+        created_at (datetime): Inherited; stamped once, at creation.
+        updated_at (datetime): Inherited; refreshed on every save.
         published_at (datetime | None): Stamped the first time the post becomes
             published; ``None`` while it is a draft.
         comments (QuerySet[Comment]): Reverse accessor for reader comments,
@@ -150,8 +161,9 @@ class Post(models.Model):
         DRAFT = "draft", "Draft"
         PUBLISHED = "published", "Published"
 
+    slug_source: str = "title"
+
     title = models.CharField(max_length=200)
-    slug = models.SlugField(max_length=220, unique=True, blank=True)
     author = models.ForeignKey(
         Author,
         on_delete=models.CASCADE,
@@ -164,8 +176,6 @@ class Post(models.Model):
         choices=Status.choices,
         default=Status.DRAFT,
     )
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
     published_at = models.DateTimeField(null=True, blank=True)
 
     objects = PostQuerySet.as_manager()
@@ -190,18 +200,17 @@ class Post(models.Model):
         return reverse("blog:post-detail", kwargs={"slug": self.slug})
 
     def save(self, *args: Any, **kwargs: Any) -> None:
-        """Derive the slug and stamp ``published_at`` when appropriate.
+        """Stamp ``published_at`` the first time the post is published.
 
-        The slug is generated from the title on first save. ``published_at`` is
-        set the moment the post transitions into the published state and it is
-        still empty.
+        Only the blog-specific half of the save lives here. The ``super()``
+        call continues into :meth:`SluggedModel.save`, which derives the slug,
+        and from there into ``Model.save`` — each class in the chain adding one
+        concern.
 
         Args:
             *args: Positional arguments forwarded to ``Model.save``.
             **kwargs: Keyword arguments forwarded to ``Model.save``.
         """
-        if not self.slug:
-            self.slug = slugify(self.title)
         if self.status == self.Status.PUBLISHED and self.published_at is None:
             self.published_at = timezone.now()
         super().save(*args, **kwargs)
@@ -220,7 +229,7 @@ class Post(models.Model):
         return self.comments.filter(is_approved=True)
 
 
-class Comment(models.Model):
+class Comment(TimeStampedModel):
     """A reader comment attached to a single :class:`Post`.
 
     Attributes:
@@ -230,7 +239,9 @@ class Comment(models.Model):
         body (str): The comment text.
         is_approved (bool): Moderation flag — ``False`` until a moderator
             approves, and only approved comments are rendered.
-        created_at (datetime): Stamped once, at creation.
+        created_at (datetime): Inherited; stamped once, at creation.
+        updated_at (datetime): Inherited; refreshed whenever a moderator edits
+            the comment.
     """
 
     post = models.ForeignKey(
@@ -242,7 +253,6 @@ class Comment(models.Model):
     email = models.EmailField()
     body = models.TextField()
     is_approved = models.BooleanField(default=False)
-    created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         db_table = "blog_comment"

@@ -1,11 +1,12 @@
 {% extends "base.html" %}
+{% load core_extras %}
 
 {% block title %}{{ post.title }} — Async Blog{% endblock %}
 
 {% block content %}
   <article>
     <h1>{{ post.title }}</h1>
-    <p class="muted">by {{ post.author }} · {{ post.published_at|date:"d M Y" }}</p>
+    <p class="muted">by {{ post.author }} · {{ post.published_at|date:"d M Y" }} · {{ post.body|reading_time }} min read</p>
     <div>{{ post.body|linebreaks }}</div>
   </article>
 

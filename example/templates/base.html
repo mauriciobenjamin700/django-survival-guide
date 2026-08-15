@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Django Survival Guide — Blog{% endblock %}</title>
+  <title>{% block title %}{% if page_title %}{{ page_title }} — {% endif %}Django Survival Guide{% endblock %}</title>
   <style>
     :root { --fg: #1a1a1a; --muted: #666; --accent: #0b7285; --bg: #fff; --card: #f6f8fa; }
     @media (prefers-color-scheme: dark) {

@@ -5,6 +5,12 @@ request/response patterns (list, detail, create, update, delete) as methods you
 override instead of ``if request.method == ...`` branches. Mixins add
 orthogonal behaviour — for example :class:`LoginRequiredMixin` gates a view
 behind authentication without touching its core logic.
+
+Two of the mixins used here are not Django's:
+:class:`~apps.core.mixins.PageTitleMixin` is shared by every app in the project
+and lives in ``apps.core``, while :class:`AuthorPostMixin` is blog-specific and
+stays in this module. That split is the rule of thumb for shared code — if a
+second app could plausibly use it, it belongs in ``core``.
 """
 
 from typing import Any
@@ -26,14 +32,16 @@ from django.views.generic import (
 
 from apps.blog.forms import CommentForm, PostForm
 from apps.blog.models import Post, Tag
+from apps.core.mixins import PageTitleMixin
 
 
-class PostListView(ListView):
+class PostListView(PageTitleMixin, ListView):
     """Paginated list of published posts, optionally filtered by tag."""
 
     template_name = "blog/post_list.html"
     context_object_name = "posts"
     paginate_by = 5
+    page_title = "Posts"
 
     def get_queryset(self) -> QuerySet[Post]:
         """Return published posts, narrowed by the optional ``tag`` query.
@@ -62,11 +70,19 @@ class PostListView(ListView):
         return context
 
 
-class PostDetailView(DetailView):
+class PostDetailView(PageTitleMixin, DetailView):
     """Detail page for a single published post, plus its comment form."""
 
     template_name = "blog/post_detail.html"
     context_object_name = "post"
+
+    def get_page_title(self) -> str:
+        """Return the post title, so the tab shows which post is open.
+
+        Returns:
+            The title of the post being displayed.
+        """
+        return str(self.object)
 
     def get_queryset(self) -> QuerySet[Post]:
         """Return the published posts a visitor is allowed to view.
@@ -112,7 +128,7 @@ class CommentCreateView(CreateView):
         return HttpResponseRedirect(post.get_absolute_url())
 
 
-class AuthorPostMixin(LoginRequiredMixin):
+class AuthorPostMixin(PageTitleMixin, LoginRequiredMixin):
     """Shared configuration for views that create or edit posts.
 
     Centralises the model, form class and template so the concrete
@@ -133,6 +149,8 @@ class AuthorPostMixin(LoginRequiredMixin):
 
 class PostCreateView(AuthorPostMixin, CreateView):
     """Create a new post authored by the current user."""
+
+    page_title = "New post"
 
     def form_valid(self, form: PostForm) -> HttpResponse:
         """Set the post's author to the logged-in user before saving.
@@ -163,12 +181,21 @@ class PostUpdateView(AuthorPostMixin, UpdateView):
     """Edit an existing post."""
 
     slug_url_kwarg = "slug"
+    page_title = "Edit post"
 
 
-class PostDeleteView(LoginRequiredMixin, DeleteView):
+class PostDeleteView(PageTitleMixin, LoginRequiredMixin, DeleteView):
     """Delete a post after a confirmation step."""
 
     model = Post
     slug_url_kwarg = "slug"
     template_name = "blog/post_confirm_delete.html"
     success_url = reverse_lazy("blog:post-list")
+
+    def get_page_title(self) -> str:
+        """Return a title naming the post about to be deleted.
+
+        Returns:
+            A label such as ``Delete “Live Post”``.
+        """
+        return f"Delete “{self.object}”"

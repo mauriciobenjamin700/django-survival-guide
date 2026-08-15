@@ -1,11 +1,10 @@
 {% extends "base.html" %}
-
-{% block title %}{{ post.title }} — Blog{% endblock %}
+{% load core_extras %}
 
 {% block content %}
   <article>
     <h1>{{ post.title }}</h1>
-    <p class="muted">by {{ post.author }} · {{ post.published_at|date:"d M Y" }}</p>
+    <p class="muted">by {{ post.author }} · {{ post.published_at|date:"d M Y" }} · {{ post.body|reading_time }} min read</p>
     <p>
       {% for tag in post.tags.all %}
         <a class="tag" href="{% url 'blog:post-list' %}?tag={{ tag.slug }}">#{{ tag.name }}</a>

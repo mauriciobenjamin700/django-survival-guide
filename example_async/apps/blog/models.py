@@ -3,6 +3,10 @@
 The models are identical to the sync example — models describe the schema, and
 that does not change between sync and async. What changes is *how you access*
 them (``aget``, ``async for``, ``acreate``), which lives in the views.
+
+The shared pieces come from :mod:`apps.core`, exactly as in the sync project:
+abstract bases for timestamps and slugs, and a base queryset for date filters.
+Shared code is orthogonal to the async question — it is the same code either way.
 """
 
 from typing import Any
@@ -12,7 +16,9 @@ from django.db import models
 from django.db.models import QuerySet
 from django.urls import reverse
 from django.utils import timezone
-from django.utils.text import slugify
+
+from apps.core.models import SluggedModel, TimeStampedModel
+from apps.core.querysets import TimeStampedQuerySet
 
 
 class Author(models.Model):
@@ -45,17 +51,17 @@ class Author(models.Model):
         return self.display_name
 
 
-class Tag(models.Model):
+class Tag(SluggedModel):
     """A free-form label used to group related posts.
 
     Attributes:
         name (str): The label as a human types it, unique across tags.
-        slug (str): URL-safe version of ``name``, derived on save when blank.
+        slug (str): Inherited from :class:`SluggedModel`; derived from ``name``
+            on the first save when left blank.
         posts (QuerySet[Post]): Reverse accessor for the tagged posts.
     """
 
     name = models.CharField(max_length=40, unique=True)
-    slug = models.SlugField(max_length=50, unique=True, blank=True)
 
     class Meta:
         db_table = "blog_tag"
@@ -67,33 +73,33 @@ class Tag(models.Model):
         """Return the tag name."""
         return self.name
 
-    def save(self, *args: Any, **kwargs: Any) -> None:
-        """Populate the slug from the name on first save when left blank."""
-        if not self.slug:
-            self.slug = slugify(self.name)
-        super().save(*args, **kwargs)
 
+class PostQuerySet(TimeStampedQuerySet["Post"]):
+    """Custom queryset exposing reusable, chainable filters.
 
-class PostQuerySet(models.QuerySet["Post"]):
-    """Custom queryset exposing reusable, chainable filters."""
+    The date filters come from :class:`~apps.core.querysets.TimeStampedQuerySet`
+    and chain with the blog's own: ``Post.objects.published().newest_first()``.
+    """
 
     def published(self) -> "PostQuerySet":
         """Return only posts whose status is published."""
         return self.filter(status=Post.Status.PUBLISHED)
 
 
-class Post(models.Model):
+class Post(TimeStampedModel, SluggedModel):
     """A blog post authored by an Author and labelled with tags.
 
     Attributes:
+        slug_source (str): Field the inherited slug is derived from.
         title (str): The headline shown in listings and as the page title.
-        slug (str): URL-safe version of ``title``, derived on save when blank.
+        slug (str): Inherited from :class:`SluggedModel`; derived from ``title``
+            on the first save.
         author (Author): The profile that wrote the post.
         body (str): The post content.
         tags (QuerySet[Tag]): Labels attached to the post; may be empty.
         status (Status): Publication state — ``DRAFT`` or ``PUBLISHED``.
-        created_at (datetime): Stamped once, at creation.
-        updated_at (datetime): Refreshed on every save.
+        created_at (datetime): Inherited; stamped once, at creation.
+        updated_at (datetime): Inherited; refreshed on every save.
         published_at (datetime | None): Stamped when the post is first published.
         comments (QuerySet[Comment]): Reverse accessor for reader comments.
         objects (PostQuerySet): Manager built from :class:`PostQuerySet`.
@@ -105,8 +111,9 @@ class Post(models.Model):
         DRAFT = "draft", "Draft"
         PUBLISHED = "published", "Published"
 
+    slug_source: str = "title"
+
     title = models.CharField(max_length=200)
-    slug = models.SlugField(max_length=220, unique=True, blank=True)
     author = models.ForeignKey(
         Author,
         on_delete=models.CASCADE,
@@ -119,7 +126,6 @@ class Post(models.Model):
         choices=Status.choices,
         default=Status.DRAFT,
     )
-    created_at = models.DateTimeField(auto_now_add=True)
     published_at = models.DateTimeField(null=True, blank=True)
 
     objects = PostQuerySet.as_manager()
@@ -139,9 +145,11 @@ class Post(models.Model):
         return reverse("blog:post-detail", kwargs={"slug": self.slug})
 
     def save(self, *args: Any, **kwargs: Any) -> None:
-        """Derive the slug and stamp ``published_at`` when appropriate."""
-        if not self.slug:
-            self.slug = slugify(self.title)
+        """Stamp ``published_at`` the first time the post is published.
+
+        The ``super()`` call continues into :meth:`SluggedModel.save`, which
+        derives the slug before the row reaches the database.
+        """
         if self.status == self.Status.PUBLISHED and self.published_at is None:
             self.published_at = timezone.now()
         super().save(*args, **kwargs)
@@ -151,7 +159,7 @@ class Post(models.Model):
         return self.comments.filter(is_approved=True)
 
 
-class Comment(models.Model):
+class Comment(TimeStampedModel):
     """A reader comment attached to a single Post.
 
     Attributes:
@@ -160,7 +168,8 @@ class Comment(models.Model):
         email (str): Reader's email, validated but never shown publicly.
         body (str): The comment text.
         is_approved (bool): Moderation flag; only approved comments render.
-        created_at (datetime): Stamped once, at creation.
+        created_at (datetime): Inherited; stamped once, at creation.
+        updated_at (datetime): Inherited; refreshed on every save.
     """
 
     post = models.ForeignKey(
@@ -172,7 +181,6 @@ class Comment(models.Model):
     email = models.EmailField()
     body = models.TextField()
     is_approved = models.BooleanField(default=False)
-    created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         db_table = "blog_comment"
