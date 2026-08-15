@@ -26,7 +26,7 @@ planta é esta:
 
 ```mermaid
 erDiagram
-    ACCOUNTS_USER ||--|| BLOG_AUTHOR : "perfil (1:1)"
+    USERS ||--|| BLOG_AUTHOR : "perfil (1:1)"
     BLOG_AUTHOR ||--o{ BLOG_POST : "escreve (1:N)"
     BLOG_POST ||--o{ BLOG_COMMENT : "recebe (1:N)"
     BLOG_POST }o--o{ BLOG_TAG : "marcado com (N:N)"

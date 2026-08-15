@@ -26,7 +26,7 @@ is this:
 
 ```mermaid
 erDiagram
-    ACCOUNTS_USER ||--|| BLOG_AUTHOR : "profile (1:1)"
+    USERS ||--|| BLOG_AUTHOR : "profile (1:1)"
     BLOG_AUTHOR ||--o{ BLOG_POST : "writes (1:N)"
     BLOG_POST ||--o{ BLOG_COMMENT : "receives (1:N)"
     BLOG_POST }o--o{ BLOG_TAG : "labelled with (N:N)"

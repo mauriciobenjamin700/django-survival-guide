@@ -21,7 +21,7 @@ def test_project_points_at_the_custom_user_model() -> None:
 
 def test_user_table_name_is_explicit() -> None:
     """The user model names its table instead of inheriting a default."""
-    assert User._meta.db_table == "accounts_user"
+    assert User._meta.db_table == "users"
 
 
 @pytest.mark.django_db

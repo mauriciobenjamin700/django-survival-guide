@@ -96,7 +96,7 @@ class User(AbstractUser):
     """The application user, pointed at by ``settings.AUTH_USER_MODEL``."""
 
     class Meta:
-        db_table = "accounts_user"
+        db_table = "users"
         ordering = ["username"]
         verbose_name = "User"
         verbose_name_plural = "Users"
@@ -114,8 +114,9 @@ groups, permissions) — this class exists only so the project **owns** it. The
 day you need a field, it's an ordinary migration.
 
 **The `Meta` names the table.** Same rule as every model in this guide: without
-`db_table`, the table name is a side effect of the app's `label`. Here you
-declare `accounts_user` and the guessing stops.
+`db_table`, the name comes out as `<label>_<model>` — `accounts_user` here, a
+side effect of what the app is called. Declaring `users` picks the name that
+makes sense in the database, and it survives renaming the app later.
 
 ??? info "`AbstractUser` vs `AbstractBaseUser`"
     `AbstractUser` is the complete user, open for you to **add fields** — what

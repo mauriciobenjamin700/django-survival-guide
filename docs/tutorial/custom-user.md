@@ -96,7 +96,7 @@ class User(AbstractUser):
     """The application user, pointed at by ``settings.AUTH_USER_MODEL``."""
 
     class Meta:
-        db_table = "accounts_user"
+        db_table = "users"
         ordering = ["username"]
         verbose_name = "User"
         verbose_name_plural = "Users"
@@ -114,8 +114,9 @@ grupos, permissões) — a classe existe aqui só para o projeto ser **dono** de
 No dia em que precisar de um campo, é uma migração comum.
 
 **A `Meta` nomeia a tabela.** É a mesma regra que vale para todo modelo do guia:
-sem `db_table`, o nome da tabela é efeito colateral do `label` do app. Aqui você
-declara `accounts_user` e acabou a adivinhação.
+sem `db_table`, o nome sai de `<label>_<modelo>` — aqui seria `accounts_user`,
+efeito colateral de como o app se chama. Declarando `users` você escolhe o nome
+que faz sentido no banco, e ele não muda se um dia o app for renomeado.
 
 ??? info "`AbstractUser` × `AbstractBaseUser`"
     `AbstractUser` é o usuário completo, aberto para você **adicionar campos** —

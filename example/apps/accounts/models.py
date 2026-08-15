@@ -27,7 +27,7 @@ class User(AbstractUser):
     """
 
     class Meta:
-        db_table = "accounts_user"
+        db_table = "users"
         ordering = ["username"]
         verbose_name = "User"
         verbose_name_plural = "Users"
