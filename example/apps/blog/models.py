@@ -3,7 +3,7 @@
 The schema is intentionally small but covers every relationship kind you meet
 in real Django projects:
 
-* ``Author`` — a one-to-one profile extending the built-in ``User``.
+* ``Author`` — a one-to-one profile extending the project's user model.
 * ``Tag`` — a simple lookup table reached through a many-to-many relation.
 * ``Post`` — the central entity, with a foreign key to its author, a
   many-to-many to tags, an enumerated status and a custom manager.
@@ -26,9 +26,11 @@ from django.utils.text import slugify
 class Author(models.Model):
     """A public author profile attached one-to-one to an auth user.
 
-    Keeping the profile separate from ``User`` follows Django's recommended
-    pattern: authentication data stays on ``User`` while blog-specific fields
-    (bio, website) live here.
+    Keeping the profile separate from the user model follows Django's
+    recommended pattern: credentials and permissions stay on
+    :class:`~apps.accounts.models.User` while blog-specific fields (bio,
+    website) live here. The relation targets ``settings.AUTH_USER_MODEL``, never
+    an imported user class, so the app keeps working if the project swaps it.
 
     Attributes:
         user (User): The auth user this profile belongs to. Reachable back as

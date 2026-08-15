@@ -29,8 +29,11 @@ INSTALLED_APPS: list[str] = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "apps.accounts",
     "apps.blog",
 ]
+
+AUTH_USER_MODEL: str = "accounts.User"
 
 MIDDLEWARE: list[str] = [
     "django.middleware.security.SecurityMiddleware",
