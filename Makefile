@@ -1,4 +1,4 @@
-.PHONY: help install docs-serve docs-build docs-lint docs-fix run migrate seed test lint format fix type check
+.PHONY: help install docs-serve docs-build docs-deploy docs-lint docs-fix imports run migrate seed test lint format fix type check
 
 PORT ?= 8000
 
@@ -14,6 +14,9 @@ docs-serve:  ## Sobe o servidor de docs MkDocs (use PORT=8001 para trocar a port
 
 docs-build:  ## Compila o site de docs em modo estrito
 	uv run mkdocs build --strict
+
+docs-deploy:  ## Publica o site na branch gh-pages (build local, sem Actions)
+	uv run --group docs mkdocs gh-deploy --strict --no-history
 
 docs-lint:  ## Confere a ordem dos imports nos blocos de código da doc
 	uv run python scripts/check_doc_blocks.py
