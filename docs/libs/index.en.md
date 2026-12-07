@@ -20,7 +20,9 @@ tasks, real time, API filtering. This section covers the most widely used ones.
 | [SSE — Server-Sent Events](sse.md) | One-way real time (server → client) |
 | [Web Push](webpush.md) | Notifications even when the site is closed |
 | [django-filter](django-filter.md) | Filtering listings and APIs by query params |
+| [django-tenants](django-tenants.md) | Multi-tenancy with one PostgreSQL schema per customer |
 | [Friends (catalog)](afins.md) | debug-toolbar, extensions, environ, CORS, JWT, OpenAPI... |
+| [Production stack](production-stack.md) | Which libraries go together, and which to avoid |
 | [Containerized services](containers.md) | Postgres, Redis, RabbitMQ, MinIO, Flower via compose |
 
 ## How to choose (and add) a library

@@ -559,7 +559,7 @@ class Article(models.Model):
 
 **Approach B — schema per tenant.** Each client gets its own PostgreSQL schema;
 the same table exists N times, isolated. The reference library is
-**django-tenants**. Much better isolation, but you pay in complexity: migrations
+**django-tenants** (step by step in [Multi-tenancy with django-tenants](../libs/django-tenants.md)). Much better isolation, but you pay in complexity: migrations
 run per schema, connections swap `search_path` on each request, and some features
 (shared vs. per-tenant migrations) demand care.
 

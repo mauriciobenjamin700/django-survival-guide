@@ -160,6 +160,8 @@ plugins:
             Web Push: Web Push
             Afins (catálogo): More libraries (catalog)
             Serviços em contêiner: Containerized services
+            Multi-tenancy com django-tenants: Multi-tenancy with django-tenants
+            "Stack de produção: libs que andam juntas": "Production stack: libraries that go together"
             Sobre: About
             Contribuindo: Contributing
             Como foi feito: How it was built
@@ -300,10 +302,12 @@ nav:
   - Bibliotecas do ecossistema:
       - Visão geral: libs/index.md
       - Afins (catálogo): libs/afins.md
+      - "Stack de produção: libs que andam juntas": libs/production-stack.md
       - Celery: libs/celery.md
       - Django Channels: libs/channels.md
       - django-allauth: libs/allauth.md
       - django-filter: libs/django-filter.md
+      - Multi-tenancy com django-tenants: libs/django-tenants.md
       - django-ninja (API moderna): libs/django-ninja.md
       - GraphQL com Strawberry Django: libs/graphql.md
       - "Libs de dados: histórico, auditoria, import-export, tags e árvores": libs/data-libs.md

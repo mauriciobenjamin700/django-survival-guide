@@ -20,7 +20,9 @@ plano, tempo real, filtros de API. Esta seção cobre as mais usadas.
 | [SSE — Server-Sent Events](sse.md) | Tempo real de uma via (servidor → cliente) |
 | [Web Push](webpush.md) | Notificações mesmo com o site fechado |
 | [django-filter](django-filter.md) | Filtrar listagens e APIs por query params |
+| [django-tenants](django-tenants.md) | Multi-tenancy com um schema PostgreSQL por cliente |
 | [Afins (catálogo)](afins.md) | debug-toolbar, extensions, environ, CORS, JWT, OpenAPI... |
+| [Stack de produção](production-stack.md) | Quais libs combinam entre si, e quais evitar |
 | [Serviços em contêiner](containers.md) | Postgres, Redis, RabbitMQ, MinIO, Flower via compose |
 
 ## Como escolher (e adicionar) uma biblioteca
