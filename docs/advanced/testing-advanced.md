@@ -197,6 +197,60 @@ def test_time_can_advance() -> None:
     Congele com uma string ISO e compare com `datetime(..., tzinfo=timezone.utc)`
     ou use `django.utils.timezone.now()` — nunca `datetime.now()` sem tz.
 
+#### Alternativa: `time-machine`
+
+O `freezegun` troca o `datetime` em cada módulo que o importou, e isso fica
+lento numa suíte grande. O **`time-machine`** muda o relógio direto na camada em
+C do Python: é mais rápido e pega também o código que chama `time.time()`.
+
+```bash
+uv add --group dev time-machine
+```
+
+```python
+import datetime as dt
+
+import time_machine
+from django.utils import timezone
+
+NEW_YEAR = dt.datetime(2026, 1, 1, 12, 0, tzinfo=dt.UTC)
+
+
+@time_machine.travel(NEW_YEAR, tick=False)
+def test_now_is_frozen() -> None:
+    """With ``tick=False`` the clock stands still at the destination."""
+    assert dt.datetime.now(dt.UTC) == NEW_YEAR
+
+
+def test_shift_moves_the_clock() -> None:
+    """``shift`` jumps the frozen clock forward by a delta."""
+    with time_machine.travel(NEW_YEAR, tick=False) as traveller:
+        traveller.shift(dt.timedelta(hours=1))
+        assert dt.datetime.now(dt.UTC).hour == 13
+
+
+def test_fixture_moves_to_a_date(
+    time_machine: time_machine.TimeMachineFixture,
+) -> None:
+    """The pytest fixture travels without a decorator or a ``with`` block."""
+    time_machine.move_to(NEW_YEAR, tick=False)
+    assert dt.datetime.now(dt.UTC).year == 2026
+    assert timezone.now() == NEW_YEAR
+```
+
+O que muda em relação ao `freezegun`:
+
+- **`tick=False`** congela o relógio. Sem ele, o tempo **anda** a partir do
+  destino, que é o padrão do `time-machine` (no `freezegun` o padrão é parado).
+- **`traveller.shift(...)`** faz o papel do `frozen.tick(...)`.
+- A fixture **`time_machine`** vem pronta com o pytest; o tipo
+  `TimeMachineFixture` deixa o parâmetro tipado.
+
+!!! tip "Qual escolher?"
+    Projeto novo: `time-machine`. Projeto que já usa `freezegun` e não sofre com
+    a velocidade da suíte: não vale a migração. Use datas **com fuso**
+    (`tzinfo=dt.UTC`) nos dois, para o resultado não depender do fuso da máquina.
+
 ### Mockando HTTP com `responses` e `respx`
 
 Seu código chama uma API externa? O teste **não** pode bater na rede de verdade:
@@ -567,6 +621,7 @@ flowchart TD
 - **Factories** eliminam boilerplate: `model_bakery` (`baker.make`) para o
   caminho rápido, `factory_boy` para dados semânticos e reutilizáveis; `faker`
   gera os valores realistas por baixo dos dois.
+- **`time-machine`** faz o mesmo, mais rápido; lembre do `tick=False`.
 - **`freezegun`** congela o tempo — datas viram determinísticas e testes não
   quebram à meia-noite. Sempre timezone-aware com `USE_TZ = True`.
 - **`responses`** mocka `requests`; **`respx`** mocka `httpx` (sync ou async).

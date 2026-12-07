@@ -432,6 +432,98 @@ This is the half of the rule that decides whether the app ages well:
     import: it was the model being passed in as a parameter, or the code
     belonging in the app all along.
 
+## Step 6 — lock the boundary with `import-linter`
+
+The rule "`core` imports nobody" is written down here, but nothing stops a
+teammate from breaking it six months from now. The mistake only shows up when it
+closes a cycle, and sometimes not even then: the import works, and the wrong
+dependency stays there, growing. **`import-linter`** turns the rule into a test
+that fails.
+
+```bash
+uv add --group dev import-linter
+```
+
+The contracts live in `pyproject.toml`:
+
+```toml
+[tool.importlinter]
+root_packages = ["apps"]
+
+[[tool.importlinter.contracts]]
+name = "core does not know the domain apps"
+type = "forbidden"
+source_modules = ["apps.core"]
+forbidden_modules = ["apps.blog", "apps.accounts"]
+ignore_imports = ["apps.core.tests.** -> apps.blog.**"]
+
+[[tool.importlinter.contracts]]
+name = "domain apps are independent"
+type = "independence"
+modules = ["apps.blog", "apps.accounts"]
+
+[[tool.importlinter.contracts]]
+name = "blog layers"
+type = "layers"
+containers = ["apps.blog"]
+layers = ["api | views", "forms", "models"]
+```
+
+Three contract types, one per rule:
+
+- **`forbidden`**: `core` cannot import the domain apps. `ignore_imports` makes
+  an exception only for `core`'s own tests, which use `Post` as a concrete
+  example of a model inheriting the bases.
+- **`independence`**: `blog` and `accounts` do not import each other. What both
+  need goes into `core`.
+- **`layers`**: inside `blog`, an upper layer may import a lower one, never the
+  other way round. `models` does not know `forms`; `forms` does not know
+  `views`. The `|` says `api` and `views` sit at the same level and do not
+  import each other.
+
+Run it from the folder where the `apps` package is importable:
+
+```bash
+cd example
+uv run lint-imports --config ../pyproject.toml
+```
+
+```text
+core does not know the domain apps KEPT (2 ignored imports)
+domain apps are independent KEPT
+blog layers KEPT
+
+Contracts: 3 kept, 0 broken.
+```
+
+Now break the rule on purpose, with a `from apps.blog.models import Post` at the
+end of `apps/core/mixins.py`, and run it again:
+
+```text
+core does not know the domain apps
+----------------------------------
+
+apps.core is not allowed to import apps.blog:
+
+-   apps.core.mixins -> apps.blog.models (l.57)
+```
+
+The command exits with code 1, so CI and `pre-commit` block the merge. Delete
+the line before moving on.
+
+!!! tip "The `api.py` facade: when one app needs another"
+    In bigger projects, one app sometimes **must** call another (an order debits
+    a wallet). Instead of letting any module import any `services.py`, each app
+    exposes a small `api.py` with the functions others may call, and a
+    `forbidden` contract bans importing another app's `services` or `selectors`
+    directly. The app can reorganize its insides freely, as long as `api.py`
+    stays the same.
+
+!!! note "Why not a test with `ast`?"
+    You could write a test that reads imports by hand, but it misses indirect
+    imports (`a` imports `b`, which imports `c`). `import-linter` builds the
+    project's full import graph and shows the **chain** that broke the rule.
+
 ## Checking it
 
 ```bash
@@ -439,6 +531,7 @@ uv run python manage.py makemigrations
 uv run python manage.py migrate
 uv run python manage.py check
 uv run pytest
+uv run lint-imports --config ../pyproject.toml
 ```
 
 !!! failure "`'core_extras' is not a registered tag library`"
@@ -470,6 +563,8 @@ uv run pytest
   generic view.
 - **`templatetags/`** shares filters and tags with any template, in any app.
 - The arrow points one way: apps import `core`; `core` imports nobody.
+- **`import-linter`** turns that arrow into a contract: `forbidden`,
+  `independence` and `layers` fail in CI when someone breaks the rule.
 
 You finished the **Tutorial**! The blog is complete, typed, object-oriented —
 and now free of repetition too. The full catalogue of what can live in a shared

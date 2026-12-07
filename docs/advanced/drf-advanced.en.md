@@ -639,6 +639,111 @@ consume the raw schema at `/api/schema/`.
     parameters and responses. A correct schema is gold for auto-generated
     clients. See more libraries in [Related libraries](../libs/afins.md).
 
+### A typed TypeScript client from the schema
+
+With the OpenAPI schema in place, the front end does not need to rewrite the
+API types by hand. **`@hey-api/openapi-ts`** reads the schema and generates the
+TypeScript types. If a field changes in the serializer, the front end's `tsc`
+flags the error before the deploy.
+
+First, ask `drf-spectacular` for separate request and response types:
+
+```python
+# config/settings.py
+SPECTACULAR_SETTINGS: dict[str, object] = {
+    "TITLE": "Blog API",
+    "VERSION": "1.0.0",
+    "COMPONENT_SPLIT_REQUEST": True,
+}
+```
+
+Without this option, `PostSerializer` becomes one type that mixes `author`
+(read-only) with `tag_ids` (write-only). With it, the schema has `Post` for the
+response and `PostRequest` for the `POST` body.
+
+Export the schema to a file, kept under version control:
+
+```bash
+uv run python manage.py spectacular --file schema.yml
+```
+
+In the front-end project:
+
+```bash
+npm install --save-dev @hey-api/openapi-ts
+```
+
+```ts
+// frontend/openapi-ts.config.ts
+import { defineConfig } from "@hey-api/openapi-ts";
+
+export default defineConfig({
+  input: "../schema.yml",
+  output: "src/api",
+  plugins: ["@hey-api/typescript"],
+});
+```
+
+```bash
+npx openapi-ts
+```
+
+The command creates `src/api/types.gen.ts`, with one type per serializer
+(`Post`, `PostRequest`, `PaginatedPostList`, `Tag`…) and one enum per `choices`
+field (`StatusEnum`). Use the types in your calls:
+
+```ts
+// frontend/src/posts.ts
+import type { PaginatedPostList, Post, PostRequest } from "./api/types.gen";
+
+function csrfToken(): string {
+  const match = document.cookie.match(/csrftoken=([^;]+)/);
+  return match ? match[1] : "";
+}
+
+export async function listPosts(page = 1): Promise<PaginatedPostList> {
+  const response = await fetch(`/api/posts/?page=${page}`, {
+    credentials: "same-origin",
+  });
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+  return (await response.json()) as PaginatedPostList;
+}
+
+export async function createPost(payload: PostRequest): Promise<Post> {
+  const response = await fetch("/api/posts/", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json", "X-CSRFToken": csrfToken() },
+    body: JSON.stringify(payload),
+  });
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+  return (await response.json()) as Post;
+}
+```
+
+Now `createPost({ title: "Hi", body: "...", author: 1 })` does not compile:
+`PostRequest` has no `author`, because the serializer marks it read-only.
+
+!!! tip "Lock the drift in CI"
+    Generate the schema and the types in CI and fail if something changed
+    without a commit:
+    ```bash
+    uv run python manage.py spectacular --file schema.yml
+    npx openapi-ts
+    git diff --exit-code schema.yml frontend/src/api
+    ```
+    That way a serializer change forces the same PR to update the front end.
+
+!!! note "Want ready-made functions too?"
+    Besides types, `openapi-ts` can generate an SDK with one function per
+    endpoint: set `plugins` to `["@hey-api/client-fetch", "@hey-api/sdk"]`. The
+    types alone cover the main need; the SDK helps when the API has many
+    endpoints.
+
 ```mermaid
 flowchart LR
     C["Client"] --> A["Authentication<br/>(who?)"]
@@ -672,6 +777,8 @@ flowchart LR
   `drf-nested-routers` for truly nested URLs. Watch out for N+1.
 - **Validation** at three levels: `validate_<field>`, `validate` and validators.
 - **`drf-spectacular`** generates OpenAPI 3 and a browsable Swagger UI.
+- **`@hey-api/openapi-ts`** generates the front end's TypeScript types from
+  that schema (`COMPONENT_SPLIT_REQUEST` splits request from response).
 
 With auth, limits, versions and docs in place, your API is ready for the world.
 Come back to the [DRF basics](drf.md) whenever you need, and explore the

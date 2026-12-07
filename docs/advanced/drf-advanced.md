@@ -636,6 +636,108 @@ consuma o schema cru em `/api/schema/`.
     parâmetros e respostas. Um schema correto vale ouro para clientes gerados
     automaticamente. Veja mais libs em [Bibliotecas afins](../libs/afins.md).
 
+### Cliente TypeScript tipado a partir do schema
+
+Com o schema OpenAPI pronto, o front não precisa reescrever à mão os tipos da
+API. O **`@hey-api/openapi-ts`** lê o schema e gera os tipos TypeScript. Se um
+campo muda no serializer, o `tsc` do front acusa o erro antes do deploy.
+
+Primeiro, peça ao `drf-spectacular` tipos separados para envio e resposta:
+
+```python
+# config/settings.py
+SPECTACULAR_SETTINGS: dict[str, object] = {
+    "TITLE": "Blog API",
+    "VERSION": "1.0.0",
+    "COMPONENT_SPLIT_REQUEST": True,
+}
+```
+
+Sem essa opção, o `PostSerializer` vira um tipo só, que mistura o `author`
+(só leitura) com o `tag_ids` (só escrita). Com ela, o schema traz `Post` para a
+resposta e `PostRequest` para o corpo do `POST`.
+
+Exporte o schema para um arquivo, que fica versionado:
+
+```bash
+uv run python manage.py spectacular --file schema.yml
+```
+
+No projeto do front:
+
+```bash
+npm install --save-dev @hey-api/openapi-ts
+```
+
+```ts
+// frontend/openapi-ts.config.ts
+import { defineConfig } from "@hey-api/openapi-ts";
+
+export default defineConfig({
+  input: "../schema.yml",
+  output: "src/api",
+  plugins: ["@hey-api/typescript"],
+});
+```
+
+```bash
+npx openapi-ts
+```
+
+O comando cria `src/api/types.gen.ts`, com um tipo para cada serializer
+(`Post`, `PostRequest`, `PaginatedPostList`, `Tag`…) e um enum para cada campo de
+`choices` (`StatusEnum`). Use os tipos nas chamadas:
+
+```ts
+// frontend/src/posts.ts
+import type { PaginatedPostList, Post, PostRequest } from "./api/types.gen";
+
+function csrfToken(): string {
+  const match = document.cookie.match(/csrftoken=([^;]+)/);
+  return match ? match[1] : "";
+}
+
+export async function listPosts(page = 1): Promise<PaginatedPostList> {
+  const response = await fetch(`/api/posts/?page=${page}`, {
+    credentials: "same-origin",
+  });
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+  return (await response.json()) as PaginatedPostList;
+}
+
+export async function createPost(payload: PostRequest): Promise<Post> {
+  const response = await fetch("/api/posts/", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json", "X-CSRFToken": csrfToken() },
+    body: JSON.stringify(payload),
+  });
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+  return (await response.json()) as Post;
+}
+```
+
+Agora `createPost({ title: "Oi", body: "...", author: 1 })` não compila: o
+`PostRequest` não tem `author`, porque o serializer o marca como só leitura.
+
+!!! tip "Trave o drift no CI"
+    Gere o schema e os tipos no CI e falhe se algo mudou sem commit:
+    ```bash
+    uv run python manage.py spectacular --file schema.yml
+    npx openapi-ts
+    git diff --exit-code schema.yml frontend/src/api
+    ```
+    Assim, uma mudança no serializer obriga o mesmo PR a atualizar o front.
+
+!!! note "Quer as funções prontas também?"
+    Além dos tipos, o `openapi-ts` gera um SDK com uma função por endpoint: troque
+    `plugins` por `["@hey-api/client-fetch", "@hey-api/sdk"]`. Os tipos sozinhos
+    já resolvem o principal; o SDK é útil quando a API tem muitos endpoints.
+
 ```mermaid
 flowchart LR
     C["Cliente"] --> A["Autenticação<br/>(quem é?)"]
@@ -668,6 +770,8 @@ flowchart LR
   `drf-nested-routers` para URLs aninhadas de verdade. Cuidado com N+1.
 - **Validação** em três níveis: `validate_<campo>`, `validate` e validators.
 - **`drf-spectacular`** gera OpenAPI 3 e um Swagger UI navegável.
+- **`@hey-api/openapi-ts`** gera os tipos TypeScript do front a partir desse
+  schema (`COMPONENT_SPLIT_REQUEST` separa envio de resposta).
 
 Com auth, limites, versões e docs no lugar, sua API está pronta para o mundo.
 Volte ao [básico do DRF](drf.md) sempre que precisar, e veja o ecossistema em

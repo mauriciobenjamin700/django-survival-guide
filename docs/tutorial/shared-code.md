@@ -433,6 +433,96 @@ Esta é a metade da regra que decide se o app vai envelhecer bem:
     era um import: era o modelo receber um parâmetro, ou o código morar no app
     mesmo.
 
+## Passo 6 — trave a fronteira com `import-linter`
+
+A regra "o `core` não importa ninguém" está escrita aqui, mas nada impede um
+colega de quebrá-la daqui a seis meses. O erro só aparece quando fecha um ciclo,
+e às vezes nem isso: o import funciona, e a dependência errada fica lá,
+crescendo. O **`import-linter`** transforma a regra em um teste que falha.
+
+```bash
+uv add --group dev import-linter
+```
+
+Os contratos ficam no `pyproject.toml`:
+
+```toml
+[tool.importlinter]
+root_packages = ["apps"]
+
+[[tool.importlinter.contracts]]
+name = "core does not know the domain apps"
+type = "forbidden"
+source_modules = ["apps.core"]
+forbidden_modules = ["apps.blog", "apps.accounts"]
+ignore_imports = ["apps.core.tests.** -> apps.blog.**"]
+
+[[tool.importlinter.contracts]]
+name = "domain apps are independent"
+type = "independence"
+modules = ["apps.blog", "apps.accounts"]
+
+[[tool.importlinter.contracts]]
+name = "blog layers"
+type = "layers"
+containers = ["apps.blog"]
+layers = ["api | views", "forms", "models"]
+```
+
+São três tipos de contrato, cada um para uma regra:
+
+- **`forbidden`**: o `core` não pode importar os apps de domínio. O
+  `ignore_imports` abre uma exceção só para os testes do `core`, que usam o
+  `Post` como exemplo concreto de um model que herda as bases.
+- **`independence`**: `blog` e `accounts` não se importam entre si. O que os dois
+  precisam vai para o `core`.
+- **`layers`**: dentro do `blog`, a camada de cima pode importar a de baixo,
+  nunca o contrário. `models` não conhece `forms`; `forms` não conhece `views`.
+  O `|` diz que `api` e `views` estão no mesmo nível e não se importam.
+
+Rode da pasta onde o pacote `apps` é importável:
+
+```bash
+cd example
+uv run lint-imports --config ../pyproject.toml
+```
+
+```text
+core does not know the domain apps KEPT (2 ignored imports)
+domain apps are independent KEPT
+blog layers KEPT
+
+Contracts: 3 kept, 0 broken.
+```
+
+Agora quebre a regra de propósito, com um `from apps.blog.models import Post`
+no fim de `apps/core/mixins.py`, e rode de novo:
+
+```text
+core does not know the domain apps
+----------------------------------
+
+apps.core is not allowed to import apps.blog:
+
+-   apps.core.mixins -> apps.blog.models (l.57)
+```
+
+O comando sai com código 1, então o CI e o `pre-commit` barram o merge. Apague a
+linha antes de seguir.
+
+!!! tip "A fachada `api.py`: quando um app precisa do outro"
+    Em projetos maiores, um app às vezes **precisa** chamar outro (o pedido
+    debita a carteira). Em vez de deixar qualquer módulo importar qualquer
+    `services.py`, cada app expõe um `api.py` pequeno com as funções que os
+    outros podem chamar, e um contrato `forbidden` proíbe importar o
+    `services` ou o `selectors` de outro app diretamente. O app pode reorganizar
+    o que está por dentro à vontade, contanto que o `api.py` continue igual.
+
+!!! note "Por que não um teste com `ast`?"
+    Dá para escrever um teste que lê os imports à mão, mas ele não vê import
+    indireto (`a` importa `b`, que importa `c`). O `import-linter` monta o grafo
+    completo do projeto e mostra a **cadeia** que quebrou a regra.
+
 ## Conferindo
 
 ```bash
@@ -440,6 +530,7 @@ uv run python manage.py makemigrations
 uv run python manage.py migrate
 uv run python manage.py check
 uv run pytest
+uv run lint-imports --config ../pyproject.toml
 ```
 
 !!! failure "`'core_extras' is not a registered tag library`"
@@ -473,6 +564,8 @@ uv run pytest
   qualquer app.
 - A seta aponta para um lado só: os apps importam o `core`; o `core` não
   importa ninguém.
+- O **`import-linter`** transforma essa seta em contrato: `forbidden`,
+  `independence` e `layers` falham no CI quando alguém quebra a regra.
 
 Você concluiu o **Tutorial**! O blog está completo, tipado, orientado a objetos
 — e agora também sem repetição. O catálogo inteiro do que pode morar num app
