@@ -44,8 +44,11 @@ fix:  ## Aplica todo autofix do ruff + formata (código e blocos da doc)
 	uv run ruff format .
 	uv run python scripts/check_doc_blocks.py --fix
 
+imports:  ## Confere os contratos de import entre apps (import-linter)
+	cd example && uv run lint-imports --config ../pyproject.toml
+
 type:  ## Checagem de tipos (mypy + django-stubs)
 	uv run mypy example
 	uv run mypy example_async
 
-check: lint docs-lint type test  ## Roda todos os portões (lint + doc + tipos + testes)
+check: lint docs-lint imports type test  ## Roda todos os portões (lint + doc + tipos + testes)

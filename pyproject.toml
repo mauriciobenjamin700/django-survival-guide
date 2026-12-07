@@ -14,6 +14,7 @@ dependencies = [
 dev = [
     "django-stubs>=6.0.7",
     "djangorestframework-stubs>=3.17.0",
+    "import-linter>=2.17",
     "mypy>=2.3.0",
     "pytest>=9.1.1",
     "pytest-django>=4.12.0",
@@ -76,3 +77,24 @@ django_settings_module = "config.settings"
 [[tool.mypy.overrides]]
 module = ["*.migrations.*", "*.tests.*"]
 ignore_errors = true
+
+[tool.importlinter]
+root_packages = ["apps"]
+
+[[tool.importlinter.contracts]]
+name = "core does not know the domain apps"
+type = "forbidden"
+source_modules = ["apps.core"]
+forbidden_modules = ["apps.blog", "apps.accounts"]
+ignore_imports = ["apps.core.tests.** -> apps.blog.**"]
+
+[[tool.importlinter.contracts]]
+name = "domain apps are independent"
+type = "independence"
+modules = ["apps.blog", "apps.accounts"]
+
+[[tool.importlinter.contracts]]
+name = "blog layers"
+type = "layers"
+containers = ["apps.blog"]
+layers = ["api | views", "forms", "models"]
