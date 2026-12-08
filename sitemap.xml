@@ -1,0 +1,1725 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <url>
+        <loc>None./</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="None"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/"/>
+    </url>
+    <url>
+        <loc>Noneadvanced/async-example/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Noneadvanced/async-example/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/advanced/async-example/"/>
+    </url>
+    <url>
+        <loc>Noneadvanced/capstone/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Noneadvanced/capstone/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/advanced/capstone/"/>
+    </url>
+    <url>
+        <loc>Noneadvanced/drf-advanced/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Noneadvanced/drf-advanced/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/advanced/drf-advanced/"/>
+    </url>
+    <url>
+        <loc>Noneadvanced/drf/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Noneadvanced/drf/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/advanced/drf/"/>
+    </url>
+    <url>
+        <loc>Noneadvanced/e2e-playwright/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Noneadvanced/e2e-playwright/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/advanced/e2e-playwright/"/>
+    </url>
+    <url>
+        <loc>Noneadvanced/sync-vs-async/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Noneadvanced/sync-vs-async/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/advanced/sync-vs-async/"/>
+    </url>
+    <url>
+        <loc>Noneadvanced/testing-advanced/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Noneadvanced/testing-advanced/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/advanced/testing-advanced/"/>
+    </url>
+    <url>
+        <loc>Noneadvanced/testing/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Noneadvanced/testing/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/advanced/testing/"/>
+    </url>
+    <url>
+        <loc>Nonefrontend/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonefrontend/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/frontend/"/>
+    </url>
+    <url>
+        <loc>Nonefrontend/css/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonefrontend/css/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/frontend/css/"/>
+    </url>
+    <url>
+        <loc>Nonefrontend/django-integracao/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonefrontend/django-integracao/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/frontend/django-integracao/"/>
+    </url>
+    <url>
+        <loc>Nonefrontend/html/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonefrontend/html/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/frontend/html/"/>
+    </url>
+    <url>
+        <loc>Nonefrontend/htmx/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonefrontend/htmx/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/frontend/htmx/"/>
+    </url>
+    <url>
+        <loc>Nonefrontend/http/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonefrontend/http/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/frontend/http/"/>
+    </url>
+    <url>
+        <loc>Nonefrontend/javascript/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonefrontend/javascript/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/frontend/javascript/"/>
+    </url>
+    <url>
+        <loc>Nonefrontend/styling/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonefrontend/styling/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/frontend/styling/"/>
+    </url>
+    <url>
+        <loc>Noneget-started/installation/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Noneget-started/installation/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/get-started/installation/"/>
+    </url>
+    <url>
+        <loc>Nonelibs/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/"/>
+    </url>
+    <url>
+        <loc>Nonelibs/afins/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/afins/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/afins/"/>
+    </url>
+    <url>
+        <loc>Nonelibs/allauth/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/allauth/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/allauth/"/>
+    </url>
+    <url>
+        <loc>Nonelibs/celery/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/celery/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/celery/"/>
+    </url>
+    <url>
+        <loc>Nonelibs/channels/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/channels/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/channels/"/>
+    </url>
+    <url>
+        <loc>Nonelibs/containers/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/containers/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/containers/"/>
+    </url>
+    <url>
+        <loc>Nonelibs/data-libs/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/data-libs/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/data-libs/"/>
+    </url>
+    <url>
+        <loc>Nonelibs/django-filter/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/django-filter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/django-filter/"/>
+    </url>
+    <url>
+        <loc>Nonelibs/django-ninja/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/django-ninja/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/django-ninja/"/>
+    </url>
+    <url>
+        <loc>Nonelibs/django-tenants/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/django-tenants/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/django-tenants/"/>
+    </url>
+    <url>
+        <loc>Nonelibs/graphql/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/graphql/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/graphql/"/>
+    </url>
+    <url>
+        <loc>Nonelibs/payments-stripe/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/payments-stripe/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/payments-stripe/"/>
+    </url>
+    <url>
+        <loc>Nonelibs/production-stack/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/production-stack/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/production-stack/"/>
+    </url>
+    <url>
+        <loc>Nonelibs/scraping-selenium/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/scraping-selenium/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/scraping-selenium/"/>
+    </url>
+    <url>
+        <loc>Nonelibs/sse/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/sse/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/sse/"/>
+    </url>
+    <url>
+        <loc>Nonelibs/ui-libs/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/ui-libs/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/ui-libs/"/>
+    </url>
+    <url>
+        <loc>Nonelibs/webpush/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/webpush/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/webpush/"/>
+    </url>
+    <url>
+        <loc>Nonereceitas/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereceitas/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/receitas/"/>
+    </url>
+    <url>
+        <loc>Nonereceitas/admin/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereceitas/admin/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/receitas/admin/"/>
+    </url>
+    <url>
+        <loc>Nonereceitas/ai/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereceitas/ai/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/receitas/ai/"/>
+    </url>
+    <url>
+        <loc>Nonereceitas/api/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereceitas/api/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/receitas/api/"/>
+    </url>
+    <url>
+        <loc>Nonereceitas/background/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereceitas/background/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/receitas/background/"/>
+    </url>
+    <url>
+        <loc>Nonereceitas/brazil/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereceitas/brazil/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/receitas/brazil/"/>
+    </url>
+    <url>
+        <loc>Nonereceitas/data-audit/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereceitas/data-audit/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/receitas/data-audit/"/>
+    </url>
+    <url>
+        <loc>Nonereceitas/documents/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereceitas/documents/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/receitas/documents/"/>
+    </url>
+    <url>
+        <loc>Nonereceitas/integrations/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereceitas/integrations/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/receitas/integrations/"/>
+    </url>
+    <url>
+        <loc>Nonereceitas/login-security/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereceitas/login-security/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/receitas/login-security/"/>
+    </url>
+    <url>
+        <loc>Nonereceitas/testing-dev/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereceitas/testing-dev/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/receitas/testing-dev/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/admin/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/admin/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/admin/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/advanced-db/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/advanced-db/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/advanced-db/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/aggregation-groupby/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/aggregation-groupby/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/aggregation-groupby/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/api/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/api/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/api/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/auth/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/auth/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/auth/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/cache/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/cache/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/cache/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/composite-keys/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/composite-keys/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/composite-keys/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/config-ambientes/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/config-ambientes/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/config-ambientes/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/contenttypes/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/contenttypes/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/contenttypes/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/contrib-apps/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/contrib-apps/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/contrib-apps/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/contrib-postgres/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/contrib-postgres/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/contrib-postgres/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/csp/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/csp/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/csp/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/custom-fields/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/custom-fields/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/custom-fields/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/custom-user/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/custom-user/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/custom-user/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/deploy-docker/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/deploy-docker/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/deploy-docker/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/deploy-paas/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/deploy-paas/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/deploy-paas/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/deploy/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/deploy/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/deploy/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/drf/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/drf/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/drf/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/email-senhas/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/email-senhas/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/email-senhas/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/external-apis/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/external-apis/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/external-apis/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/file-generation/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/file-generation/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/file-generation/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/file-uploads/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/file-uploads/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/file-uploads/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/forms/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/forms/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/forms/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/formsets/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/formsets/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/formsets/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/generic-views/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/generic-views/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/generic-views/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/i18n/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/i18n/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/i18n/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/logging/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/logging/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/logging/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/management-commands/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/management-commands/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/management-commands/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/middleware/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/middleware/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/middleware/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/model-inheritance/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/model-inheritance/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/model-inheritance/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/models-fields/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/models-fields/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/models-fields/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/models-meta/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/models-meta/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/models-meta/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/observability/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/observability/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/observability/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/organizando-assets/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/organizando-assets/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/organizando-assets/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/orm-expressions/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/orm-expressions/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/orm-expressions/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/performance/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/performance/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/performance/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/permissions/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/permissions/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/permissions/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/querysets-api/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/querysets-api/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/querysets-api/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/real-world-patterns/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/real-world-patterns/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/real-world-patterns/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/search-postgres/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/search-postgres/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/search-postgres/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/security/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/security/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/security/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/sessions-messages/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/sessions-messages/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/sessions-messages/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/settings/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/settings/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/settings/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/shared-code/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/shared-code/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/shared-code/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/signals/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/signals/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/signals/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/static-media/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/static-media/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/static-media/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/storages/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/storages/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/storages/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/tasks/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/tasks/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/tasks/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/template-engines/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/template-engines/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/template-engines/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/template-partials/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/template-partials/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/template-partials/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/templates/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/templates/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/templates/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/testing/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/testing/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/testing/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/transactions/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/transactions/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/transactions/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/urls/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/urls/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/urls/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/validators/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/validators/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/validators/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/views-cbv/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/views-cbv/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/views-cbv/"/>
+    </url>
+    <url>
+        <loc>Nonereferencia/views-fbv/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/views-fbv/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/views-fbv/"/>
+    </url>
+    <url>
+        <loc>Nonesobre/ci-cd/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonesobre/ci-cd/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/sobre/ci-cd/"/>
+    </url>
+    <url>
+        <loc>Nonesobre/contribuindo/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonesobre/contribuindo/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/sobre/contribuindo/"/>
+    </url>
+    <url>
+        <loc>Nonesobre/lint/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonesobre/lint/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/sobre/lint/"/>
+    </url>
+    <url>
+        <loc>Nonesobre/making-of/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonesobre/making-of/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/sobre/making-of/"/>
+    </url>
+    <url>
+        <loc>Nonetutorial/admin/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/admin/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/admin/"/>
+    </url>
+    <url>
+        <loc>Nonetutorial/authentication/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/authentication/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/authentication/"/>
+    </url>
+    <url>
+        <loc>Nonetutorial/class-based-views/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/class-based-views/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/class-based-views/"/>
+    </url>
+    <url>
+        <loc>Nonetutorial/custom-user/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/custom-user/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/custom-user/"/>
+    </url>
+    <url>
+        <loc>Nonetutorial/forms/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/forms/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/forms/"/>
+    </url>
+    <url>
+        <loc>Nonetutorial/messages/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/messages/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/messages/"/>
+    </url>
+    <url>
+        <loc>Nonetutorial/migrations/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/migrations/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/migrations/"/>
+    </url>
+    <url>
+        <loc>Nonetutorial/models/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/models/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/models/"/>
+    </url>
+    <url>
+        <loc>Nonetutorial/pagination/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/pagination/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/pagination/"/>
+    </url>
+    <url>
+        <loc>Nonetutorial/project-setup/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/project-setup/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/project-setup/"/>
+    </url>
+    <url>
+        <loc>Nonetutorial/querysets/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/querysets/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/querysets/"/>
+    </url>
+    <url>
+        <loc>Nonetutorial/relationships/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/relationships/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/relationships/"/>
+    </url>
+    <url>
+        <loc>Nonetutorial/shared-code/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/shared-code/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/shared-code/"/>
+    </url>
+    <url>
+        <loc>Nonetutorial/templates/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/templates/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/templates/"/>
+    </url>
+    <url>
+        <loc>Nonetutorial/urls/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/urls/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/urls/"/>
+    </url>
+    <url>
+        <loc>Noneen/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="None"/>
+    </url>
+    <url>
+        <loc>Noneen/advanced/async-example/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/advanced/async-example/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Noneadvanced/async-example/"/>
+    </url>
+    <url>
+        <loc>Noneen/advanced/capstone/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/advanced/capstone/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Noneadvanced/capstone/"/>
+    </url>
+    <url>
+        <loc>Noneen/advanced/drf-advanced/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/advanced/drf-advanced/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Noneadvanced/drf-advanced/"/>
+    </url>
+    <url>
+        <loc>Noneen/advanced/drf/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/advanced/drf/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Noneadvanced/drf/"/>
+    </url>
+    <url>
+        <loc>Noneen/advanced/e2e-playwright/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/advanced/e2e-playwright/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Noneadvanced/e2e-playwright/"/>
+    </url>
+    <url>
+        <loc>Noneen/advanced/sync-vs-async/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/advanced/sync-vs-async/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Noneadvanced/sync-vs-async/"/>
+    </url>
+    <url>
+        <loc>Noneen/advanced/testing-advanced/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/advanced/testing-advanced/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Noneadvanced/testing-advanced/"/>
+    </url>
+    <url>
+        <loc>Noneen/advanced/testing/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/advanced/testing/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Noneadvanced/testing/"/>
+    </url>
+    <url>
+        <loc>Noneen/frontend/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/frontend/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonefrontend/"/>
+    </url>
+    <url>
+        <loc>Noneen/frontend/css/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/frontend/css/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonefrontend/css/"/>
+    </url>
+    <url>
+        <loc>Noneen/frontend/django-integracao/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/frontend/django-integracao/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonefrontend/django-integracao/"/>
+    </url>
+    <url>
+        <loc>Noneen/frontend/html/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/frontend/html/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonefrontend/html/"/>
+    </url>
+    <url>
+        <loc>Noneen/frontend/htmx/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/frontend/htmx/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonefrontend/htmx/"/>
+    </url>
+    <url>
+        <loc>Noneen/frontend/http/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/frontend/http/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonefrontend/http/"/>
+    </url>
+    <url>
+        <loc>Noneen/frontend/javascript/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/frontend/javascript/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonefrontend/javascript/"/>
+    </url>
+    <url>
+        <loc>Noneen/frontend/styling/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/frontend/styling/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonefrontend/styling/"/>
+    </url>
+    <url>
+        <loc>Noneen/get-started/installation/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/get-started/installation/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Noneget-started/installation/"/>
+    </url>
+    <url>
+        <loc>Noneen/libs/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/"/>
+    </url>
+    <url>
+        <loc>Noneen/libs/afins/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/afins/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/afins/"/>
+    </url>
+    <url>
+        <loc>Noneen/libs/allauth/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/allauth/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/allauth/"/>
+    </url>
+    <url>
+        <loc>Noneen/libs/celery/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/celery/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/celery/"/>
+    </url>
+    <url>
+        <loc>Noneen/libs/channels/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/channels/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/channels/"/>
+    </url>
+    <url>
+        <loc>Noneen/libs/containers/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/containers/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/containers/"/>
+    </url>
+    <url>
+        <loc>Noneen/libs/data-libs/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/data-libs/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/data-libs/"/>
+    </url>
+    <url>
+        <loc>Noneen/libs/django-filter/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/django-filter/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/django-filter/"/>
+    </url>
+    <url>
+        <loc>Noneen/libs/django-ninja/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/django-ninja/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/django-ninja/"/>
+    </url>
+    <url>
+        <loc>Noneen/libs/django-tenants/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/django-tenants/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/django-tenants/"/>
+    </url>
+    <url>
+        <loc>Noneen/libs/graphql/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/graphql/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/graphql/"/>
+    </url>
+    <url>
+        <loc>Noneen/libs/payments-stripe/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/payments-stripe/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/payments-stripe/"/>
+    </url>
+    <url>
+        <loc>Noneen/libs/production-stack/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/production-stack/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/production-stack/"/>
+    </url>
+    <url>
+        <loc>Noneen/libs/scraping-selenium/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/scraping-selenium/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/scraping-selenium/"/>
+    </url>
+    <url>
+        <loc>Noneen/libs/sse/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/sse/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/sse/"/>
+    </url>
+    <url>
+        <loc>Noneen/libs/ui-libs/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/ui-libs/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/ui-libs/"/>
+    </url>
+    <url>
+        <loc>Noneen/libs/webpush/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/libs/webpush/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonelibs/webpush/"/>
+    </url>
+    <url>
+        <loc>Noneen/receitas/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/receitas/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereceitas/"/>
+    </url>
+    <url>
+        <loc>Noneen/receitas/admin/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/receitas/admin/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereceitas/admin/"/>
+    </url>
+    <url>
+        <loc>Noneen/receitas/ai/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/receitas/ai/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereceitas/ai/"/>
+    </url>
+    <url>
+        <loc>Noneen/receitas/api/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/receitas/api/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereceitas/api/"/>
+    </url>
+    <url>
+        <loc>Noneen/receitas/background/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/receitas/background/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereceitas/background/"/>
+    </url>
+    <url>
+        <loc>Noneen/receitas/brazil/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/receitas/brazil/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereceitas/brazil/"/>
+    </url>
+    <url>
+        <loc>Noneen/receitas/data-audit/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/receitas/data-audit/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereceitas/data-audit/"/>
+    </url>
+    <url>
+        <loc>Noneen/receitas/documents/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/receitas/documents/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereceitas/documents/"/>
+    </url>
+    <url>
+        <loc>Noneen/receitas/integrations/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/receitas/integrations/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereceitas/integrations/"/>
+    </url>
+    <url>
+        <loc>Noneen/receitas/login-security/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/receitas/login-security/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereceitas/login-security/"/>
+    </url>
+    <url>
+        <loc>Noneen/receitas/testing-dev/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/receitas/testing-dev/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereceitas/testing-dev/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/admin/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/admin/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/admin/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/advanced-db/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/advanced-db/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/advanced-db/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/aggregation-groupby/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/aggregation-groupby/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/aggregation-groupby/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/api/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/api/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/api/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/auth/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/auth/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/auth/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/cache/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/cache/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/cache/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/composite-keys/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/composite-keys/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/composite-keys/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/config-ambientes/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/config-ambientes/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/config-ambientes/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/contenttypes/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/contenttypes/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/contenttypes/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/contrib-apps/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/contrib-apps/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/contrib-apps/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/contrib-postgres/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/contrib-postgres/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/contrib-postgres/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/csp/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/csp/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/csp/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/custom-fields/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/custom-fields/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/custom-fields/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/custom-user/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/custom-user/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/custom-user/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/deploy-docker/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/deploy-docker/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/deploy-docker/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/deploy-paas/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/deploy-paas/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/deploy-paas/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/deploy/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/deploy/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/deploy/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/drf/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/drf/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/drf/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/email-senhas/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/email-senhas/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/email-senhas/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/external-apis/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/external-apis/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/external-apis/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/file-generation/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/file-generation/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/file-generation/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/file-uploads/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/file-uploads/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/file-uploads/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/forms/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/forms/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/forms/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/formsets/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/formsets/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/formsets/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/generic-views/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/generic-views/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/generic-views/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/i18n/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/i18n/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/i18n/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/logging/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/logging/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/logging/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/management-commands/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/management-commands/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/management-commands/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/middleware/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/middleware/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/middleware/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/model-inheritance/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/model-inheritance/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/model-inheritance/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/models-fields/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/models-fields/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/models-fields/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/models-meta/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/models-meta/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/models-meta/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/observability/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/observability/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/observability/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/organizando-assets/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/organizando-assets/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/organizando-assets/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/orm-expressions/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/orm-expressions/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/orm-expressions/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/performance/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/performance/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/performance/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/permissions/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/permissions/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/permissions/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/querysets-api/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/querysets-api/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/querysets-api/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/real-world-patterns/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/real-world-patterns/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/real-world-patterns/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/search-postgres/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/search-postgres/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/search-postgres/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/security/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/security/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/security/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/sessions-messages/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/sessions-messages/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/sessions-messages/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/settings/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/settings/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/settings/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/shared-code/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/shared-code/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/shared-code/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/signals/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/signals/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/signals/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/static-media/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/static-media/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/static-media/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/storages/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/storages/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/storages/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/tasks/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/tasks/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/tasks/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/template-engines/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/template-engines/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/template-engines/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/template-partials/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/template-partials/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/template-partials/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/templates/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/templates/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/templates/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/testing/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/testing/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/testing/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/transactions/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/transactions/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/transactions/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/urls/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/urls/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/urls/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/validators/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/validators/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/validators/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/views-cbv/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/views-cbv/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/views-cbv/"/>
+    </url>
+    <url>
+        <loc>Noneen/referencia/views-fbv/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/referencia/views-fbv/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonereferencia/views-fbv/"/>
+    </url>
+    <url>
+        <loc>Noneen/sobre/ci-cd/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/sobre/ci-cd/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonesobre/ci-cd/"/>
+    </url>
+    <url>
+        <loc>Noneen/sobre/contribuindo/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/sobre/contribuindo/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonesobre/contribuindo/"/>
+    </url>
+    <url>
+        <loc>Noneen/sobre/lint/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/sobre/lint/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonesobre/lint/"/>
+    </url>
+    <url>
+        <loc>Noneen/sobre/making-of/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/sobre/making-of/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonesobre/making-of/"/>
+    </url>
+    <url>
+        <loc>Noneen/tutorial/admin/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/admin/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/admin/"/>
+    </url>
+    <url>
+        <loc>Noneen/tutorial/authentication/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/authentication/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/authentication/"/>
+    </url>
+    <url>
+        <loc>Noneen/tutorial/class-based-views/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/class-based-views/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/class-based-views/"/>
+    </url>
+    <url>
+        <loc>Noneen/tutorial/custom-user/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/custom-user/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/custom-user/"/>
+    </url>
+    <url>
+        <loc>Noneen/tutorial/forms/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/forms/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/forms/"/>
+    </url>
+    <url>
+        <loc>Noneen/tutorial/messages/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/messages/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/messages/"/>
+    </url>
+    <url>
+        <loc>Noneen/tutorial/migrations/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/migrations/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/migrations/"/>
+    </url>
+    <url>
+        <loc>Noneen/tutorial/models/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/models/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/models/"/>
+    </url>
+    <url>
+        <loc>Noneen/tutorial/pagination/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/pagination/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/pagination/"/>
+    </url>
+    <url>
+        <loc>Noneen/tutorial/project-setup/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/project-setup/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/project-setup/"/>
+    </url>
+    <url>
+        <loc>Noneen/tutorial/querysets/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/querysets/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/querysets/"/>
+    </url>
+    <url>
+        <loc>Noneen/tutorial/relationships/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/relationships/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/relationships/"/>
+    </url>
+    <url>
+        <loc>Noneen/tutorial/shared-code/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/shared-code/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/shared-code/"/>
+    </url>
+    <url>
+        <loc>Noneen/tutorial/templates/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/templates/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/templates/"/>
+    </url>
+    <url>
+        <loc>Noneen/tutorial/urls/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneen/tutorial/urls/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="Nonetutorial/urls/"/>
+    </url>
+</urlset>
