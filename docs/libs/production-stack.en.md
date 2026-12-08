@@ -10,7 +10,7 @@ reason.
 The focus is not each library on its own, it is **which ones combine**: picking
 one usually pulls in the others from the same group.
 
-!!! quote "Think like a kid 🧒"
+!!! quote "Think like a child 🧒"
     Starting a project is like packing a **camping backpack**. The tent is
     useless without the stakes, and the flashlight without batteries. This page
     is the **list from someone who has camped many times**: what always goes in
@@ -253,7 +253,8 @@ tool. Three libraries fix the most common pain points:
   `ForeignKey` with thousands of rows, in admin forms **and** site forms.
 - **`django-admin-autocomplete-filter`**: the same autocomplete, but in the
   admin's **sidebar filter** (the default `list_filter` lists everything and
-  hangs).
+  hangs). Its last release is from 2021 and breaks on Django 6.1; the
+  [recipe](../receitas/admin.md) has the fix.
 - **`django-admin-sortable2`**: drag and drop to order records.
 
 ```python
@@ -511,5 +512,8 @@ row is a maintenance lesson:
   settings need no library.
 - What was left out teaches as much as what went in: a stalled library becomes
   an old pin, and an old pin becomes security debt.
+
+For a step-by-step on each library, with a complete example and a link to
+the official docs, see the **[Recipes](../receitas/index.md)**.
 
 Back to the [ecosystem map](index.md).

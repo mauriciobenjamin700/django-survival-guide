@@ -250,6 +250,9 @@ interno. Três libs resolvem os incômodos mais comuns:
   `ForeignKey` com milhares de linhas, em forms do admin **e** do site.
 - **`django-admin-autocomplete-filter`**: o mesmo autocomplete, mas no
   **filtro lateral** do admin (o `list_filter` padrão lista tudo e trava).
+  A última versão é de 2021 e quebra no Django 6.1; a
+  [receita](../receitas/admin.md#3-django-admin-autocomplete-filter-filtro-lateral-com-busca)
+  traz o ajuste.
 - **`django-admin-sortable2`**: arrastar e soltar para ordenar registros.
 
 ```python
@@ -505,5 +508,8 @@ lição de manutenção:
   settings dispensam lib.
 - O que ficou de fora ensina tanto quanto o que entrou: lib parada vira pin
   velho, e pin velho vira dívida de segurança.
+
+Para o passo a passo de cada lib, com exemplo completo e link para a
+documentação oficial, veja as **[Receitas](../receitas/index.md)**.
 
 Voltar ao [mapa do ecossistema](index.md).

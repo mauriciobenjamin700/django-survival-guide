@@ -162,6 +162,16 @@ plugins:
             Serviços em contêiner: Containerized services
             Multi-tenancy com django-tenants: Multi-tenancy with django-tenants
             "Stack de produção: libs que andam juntas": "Production stack: libraries that go together"
+            Receitas (guia de exemplos): Recipes (examples guide)
+            Segurança do login: Login security
+            Background e tempo real: Background and real time
+            Dados e auditoria: Data and audit
+            Admin turbinado: A better admin
+            Documentos: Documents
+            Brasil: Brazil
+            Integrações externas: External integrations
+            Testes e dev: Testing and dev
+            IA: AI
             Sobre: About
             Contribuindo: Contributing
             Como foi feito: How it was built
@@ -317,6 +327,18 @@ nav:
       - Serviços em contêiner: libs/containers.md
       - SSE — Server-Sent Events: libs/sse.md
       - Web Push: libs/webpush.md
+  - Receitas (guia de exemplos):
+      - Visão geral: receitas/index.md
+      - API: receitas/api.md
+      - Segurança do login: receitas/login-security.md
+      - Background e tempo real: receitas/background.md
+      - Dados e auditoria: receitas/data-audit.md
+      - Admin turbinado: receitas/admin.md
+      - Documentos: receitas/documents.md
+      - Brasil: receitas/brazil.md
+      - Integrações externas: receitas/integrations.md
+      - Testes e dev: receitas/testing-dev.md
+      - IA: receitas/ai.md
   - Sobre:
       - CI/CD e pre-commit: sobre/ci-cd.md
       - Como foi feito: sobre/making-of.md

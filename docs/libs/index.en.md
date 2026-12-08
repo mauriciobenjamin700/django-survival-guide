@@ -25,6 +25,11 @@ tasks, real time, API filtering. This section covers the most widely used ones.
 | [Production stack](production-stack.md) | Which libraries go together, and which to avoid |
 | [Containerized services](containers.md) | Postgres, Redis, RabbitMQ, MinIO, Flower via compose |
 
+!!! tip "Want the step-by-step?"
+    The **[Recipes](../receitas/index.md)** have complete examples for each
+    library, with a link to the official docs and the warnings from production
+    use.
+
 ## How to choose (and add) a library
 
 Before installing anything, ask:

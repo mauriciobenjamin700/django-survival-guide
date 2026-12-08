@@ -5,7 +5,7 @@ families of multi-tenancy and the code for the simpler one: a shared database
 with a tenant FK on every row. This page implements the other one, **one
 PostgreSQL schema per customer**, with the reference library: **django-tenants**.
 
-!!! quote "Think like a kid 🧒"
+!!! quote "Think like a child 🧒"
     A shared database is **one big cabinet** with labels: each drawer has its
     owner's name, and you trust nobody opens the wrong drawer. Schema per tenant
     gives each customer **their own cabinet**, with the same drawers inside. The

@@ -25,6 +25,10 @@ plano, tempo real, filtros de API. Esta seção cobre as mais usadas.
 | [Stack de produção](production-stack.md) | Quais libs combinam entre si, e quais evitar |
 | [Serviços em contêiner](containers.md) | Postgres, Redis, RabbitMQ, MinIO, Flower via compose |
 
+!!! tip "Quer o passo a passo?"
+    As **[Receitas](../receitas/index.md)** trazem exemplos completos de cada lib,
+    com link para a documentação oficial e os avisos de quem já usou em produção.
+
 ## Como escolher (e adicionar) uma biblioteca
 
 Antes de instalar qualquer coisa, pergunte:
