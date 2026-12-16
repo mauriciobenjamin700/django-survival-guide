@@ -182,6 +182,7 @@ plugins:
             Testes avançados: Advanced testing
             Testes E2E com Playwright: End-to-end tests with Playwright
             Projeto real fim-a-fim: End-to-end real project
+            Renomeando sem perder dados: Renaming without losing data
             Tasks framework (background nativo): Tasks framework (built-in background)
             Content Security Policy (CSP): Content Security Policy (CSP)
             Template partials: Template partials
@@ -250,6 +251,7 @@ nav:
       - Django sync × async: advanced/sync-vs-async.md
       - Exemplo assíncrono: advanced/async-example.md
       - Projeto real fim-a-fim: advanced/capstone.md
+      - Renomeando sem perder dados: advanced/safe-renames.md
   - Referência:
       - Visão geral: referencia/index.md
       - Admin: referencia/admin.md
