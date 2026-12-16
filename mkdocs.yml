@@ -183,6 +183,7 @@ plugins:
             Testes E2E com Playwright: End-to-end tests with Playwright
             Projeto real fim-a-fim: End-to-end real project
             Renomeando sem perder dados: Renaming without losing data
+            Nomes que são contratos (renomear sem quebrar): Names that are contracts (renaming without breaking)
             Tasks framework (background nativo): Tasks framework (built-in background)
             Content Security Policy (CSP): Content Security Policy (CSP)
             Template partials: Template partials
@@ -252,6 +253,7 @@ nav:
       - Exemplo assíncrono: advanced/async-example.md
       - Projeto real fim-a-fim: advanced/capstone.md
       - Renomeando sem perder dados: advanced/safe-renames.md
+      - Nomes que são contratos (renomear sem quebrar): advanced/naming-contracts.md
   - Referência:
       - Visão geral: referencia/index.md
       - Admin: referencia/admin.md
