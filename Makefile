@@ -14,11 +14,11 @@ docs-serve:  ## Sobe o servidor de docs MkDocs (use PORT=8001 para trocar a port
 
 docs-build:  ## Compila o site de docs em modo estrito e gera os llms.txt
 	uv run mkdocs build --strict
-	uv run python scripts/build_llms_txt.py
+	uv run --group docs python scripts/build_llms_txt.py
 
 docs-deploy:  ## Publica o site na branch gh-pages (build local, sem Actions)
 	uv run --group docs mkdocs build --strict
-	uv run python scripts/build_llms_txt.py
+	uv run --group docs python scripts/build_llms_txt.py
 	uv run --group docs ghp-import -n -o -p -f site
 
 docs-lint:  ## Confere a ordem dos imports nos blocos de código da doc

@@ -38,6 +38,12 @@ navegação oficial ([llmstxt.org](https://llmstxt.org/)):
 | Português | `https://mauriciobenjamin700.github.io/django-survival-guide/llms.txt` | `https://mauriciobenjamin700.github.io/django-survival-guide/llms-full.txt` |
 | English | `https://mauriciobenjamin700.github.io/django-survival-guide/en/llms.txt` | `https://mauriciobenjamin700.github.io/django-survival-guide/en/llms-full.txt` |
 
+!!! warning "O `llms-full.txt` é grande"
+    São cerca de 1,5 MB de texto, algo perto de 400 mil tokens: mais do que a
+    janela de contexto de muitos modelos. Se o assistente cortar ou recusar o
+    arquivo, use o `llms.txt` e peça para ele abrir só as páginas do assunto, ou
+    cole apenas as páginas que interessam (cada link do índice abre uma).
+
 !!! tip "Qual idioma escolher?"
     Use o idioma em que você conversa com o assistente. O código dos exemplos é
     o mesmo nos dois — só a prosa e os títulos mudam.

@@ -38,6 +38,12 @@ official navigation ([llmstxt.org](https://llmstxt.org/)):
 | Portuguese | `https://mauriciobenjamin700.github.io/django-survival-guide/llms.txt` | `https://mauriciobenjamin700.github.io/django-survival-guide/llms-full.txt` |
 | English | `https://mauriciobenjamin700.github.io/django-survival-guide/en/llms.txt` | `https://mauriciobenjamin700.github.io/django-survival-guide/en/llms-full.txt` |
 
+!!! warning "`llms-full.txt` is big"
+    It is about 1.5 MB of text, close to 400 thousand tokens: more than the
+    context window of many models. If the assistant truncates or refuses the
+    file, use `llms.txt` and ask it to open only the pages on the topic, or paste
+    just the pages you need (each link in the index opens one).
+
 !!! tip "Which language should I pick?"
     Use the language you talk to the assistant in. The example code is the same
     in both — only the prose and titles change.

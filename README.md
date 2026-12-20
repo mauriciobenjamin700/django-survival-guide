@@ -1,6 +1,7 @@
 # Django Survival Guide 🐍
 
 > 📖 **Documentação (site):** **[Português](https://mauriciobenjamin700.github.io/django-survival-guide/)** · **[English](https://mauriciobenjamin700.github.io/django-survival-guide/en/)**
+>
 > 🤖 **Usando com IA:** **[llms.txt](https://mauriciobenjamin700.github.io/django-survival-guide/llms.txt)** · **[llms-full.txt](https://mauriciobenjamin700.github.io/django-survival-guide/llms-full.txt)** · **[Como usar](https://mauriciobenjamin700.github.io/django-survival-guide/sobre/llms/)**
 
 Um guia para aprender **Django moderno** do zero — com **tipagem clara**,
