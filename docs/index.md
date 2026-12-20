@@ -92,3 +92,5 @@ do repositório e **roda de verdade** — nada de trechos soltos.
 | uv | 0.7+ | Gerenciador de dependências e Python |
 
 Pronto? Comece pela **[Instalação](get-started/installation.md)**. 🚀
+
+Usando um assistente de IA? Veja como entregar o guia inteiro ou o índice para ele em **[Usando o guia com IA](sobre/llms.md)**.

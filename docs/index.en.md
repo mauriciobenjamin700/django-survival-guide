@@ -93,3 +93,5 @@ folder and **actually runs** — no loose snippets.
 | uv | 0.7+ | Dependency and Python manager |
 
 Ready? Start with the **[Installation](get-started/installation.md)**. 🚀
+
+Using an AI assistant? See how to feed it the index or the full guide in **[Using the guide with AI](sobre/llms.md)**.

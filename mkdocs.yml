@@ -213,6 +213,7 @@ plugins:
             Pagamentos com Stripe: Payments with Stripe
             Scraping com Selenium: Scraping with Selenium
             CI/CD e pre-commit: CI/CD and pre-commit
+            Usando o guia com IA: Using the guide with AI
 
 nav:
   - Início: index.md
@@ -348,3 +349,4 @@ nav:
       - Como foi feito: sobre/making-of.md
       - Contribuindo: sobre/contribuindo.md
       - Lint e boas práticas: sobre/lint.md
+      - Usando o guia com IA: sobre/llms.md
