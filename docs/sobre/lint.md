@@ -333,6 +333,113 @@ django_settings_module = "config.settings"        # (2)!
     is not set` ou `ImproperlyConfigured` — esses três são configuração errada nos
     dois pontos acima, não problema no seu código.
 
+## Um comando só: `tempest-cli`
+
+Até aqui você montou o portão na mão: Ruff para lint e formatação, mypy para
+tipos, pytest para testes, e um `Makefile` amarrando os três. Funciona — mas cada
+projeto reescreve essas receitas um pouco diferente, e a CI acaba rodando uma
+coisa e a sua máquina outra.
+
+O [`tempest-cli`](https://pypi.org/project/tempest-cli/) junta esse fluxo num
+comando só: **`ruff` + `mypy` + `pytest`**, na ordem certa, lendo a configuração
+que você **já tem** no `pyproject.toml`. Ele não serve só para Django (vale para
+qualquer projeto Python), e não substitui nada do que você configurou acima — só
+invoca.
+
+### Instale
+
+```bash
+uv add --group dev "tempest-cli[tools]"
+```
+
+O Ruff **já vem junto** com o pacote. O extra `[tools]` traz `mypy`, `pytest` e
+`pytest-xdist` (para rodar os testes em paralelo). Se você já instalou o mypy e o
+pytest no grupo `dev`, como esta página ensinou, `uv add --group dev tempest-cli`
+basta — e as versões que **você** fixou têm prioridade sobre as do pacote.
+
+### Os comandos
+
+| Comando | Roda |
+| --- | --- |
+| `tempest-cli lint` | `ruff check` — aponta problemas |
+| `tempest-cli fix` | autofix do Ruff + `ruff format`, quebra comentário/string longos e explica o que sobrou |
+| `tempest-cli format` | `ruff format` (escreve) |
+| `tempest-cli fmt-check` | `ruff format --check` (só lê) |
+| `tempest-cli type` | `mypy` |
+| `tempest-cli test` | `pytest`, em paralelo por padrão (`--serial` para um processo só) |
+| `tempest-cli check` | lint + fmt-check + type + test, em ordem, parando na primeira falha |
+
+Todo comando aceita um caminho opcional (`tempest-cli lint apps/`; o padrão é a
+pasta atual) e devolve o código de saída da ferramenta de baixo — a CI lê o
+resultado exatamente como leria o `ruff` direto. `tc` é o apelido curto do mesmo
+programa: `tc check`, `tc fix`.
+
+!!! warning "O `tc` esconde o `tc` do Linux"
+    No Linux existe um `tc` do iproute2 (controle de tráfego de rede). Com a
+    `.venv` ativada, o `tc` do `tempest-cli` vem primeiro no `PATH`. Se você
+    precisar do outro, chame pelo caminho absoluto (`/usr/sbin/tc`) — ou use
+    sempre o nome longo `tempest-cli`.
+
+### O dial de tipagem
+
+O único bloco novo no `pyproject.toml` é o `[tool.tempest]`:
+
+```toml
+# pyproject.toml
+[tool.tempest]
+typing_strictness = "standard"   # lenient | standard | strict
+```
+
+O nível **soma** regras às que você já configurou em `[tool.ruff]` e
+`[tool.mypy]` — nunca afrouxa o que está lá:
+
+| Nível | Ruff (regras `ANN` extras) | mypy |
+| --- | --- | --- |
+| `lenient` | nenhuma | nenhuma |
+| `standard` | `ANN001`, `ANN201`, `ANN202`, `ANN205`, `ANN206` | `--disallow-untyped-defs --disallow-incomplete-defs` |
+| `strict` | as de cima + `ANN204` | `--strict` |
+
+Sem o bloco, vale `standard`. Para uma execução só, troque com `-s`:
+`tempest-cli type -s strict`.
+
+!!! danger "`ignore` não desliga as regras `ANN` do nível"
+    O nível acrescenta as regras `ANN` pela **linha de comando**, e no Ruff a
+    linha de comando vence o `ignore` do arquivo. Para calar uma delas num
+    arquivo, use `per-file-ignores` (que vence); para assumir o conjunto inteiro,
+    ponha `typing_strictness = "lenient"`.
+
+!!! tip "O plugin do Django continua valendo"
+    O `tempest-cli type` chama o mypy, que lê o mesmo `[tool.mypy]` de antes —
+    `plugins`, `mypy_path`, `exclude` e o `[tool.django-stubs]` funcionam sem
+    mudança. Projeto sem `django-stubs` ainda? A
+    [receita de Django da documentação](https://mauriciobenjamin700.github.io/tempest-cli/rules/)
+    mostra como deixar o portão verde calando só o que não é seu
+    (`ignore_missing_imports` para `django.*`, migrations com `ignore_errors`).
+
+### O ritual com `tempest-cli`
+
+```bash
+tempest-cli fix      # conserta
+tempest-cli check    # garante: lint + formatação + tipos + testes
+```
+
+E o `Makefile` pode virar só um atalho para ele:
+
+```make
+fix:  ## Autofix + formatação
+	uv run tempest-cli fix
+
+check:  ## Todos os portões (lint + fmt-check + tipos + testes)
+	uv run tempest-cli check
+```
+
+!!! note "Testes em paralelo"
+    O `test` e o `check` rodam o pytest com `pytest-xdist` por padrão. Teste que
+    só falha em paralelo divide estado com outro (arquivo, porta, variável
+    global) — rode-o sozinho com `tempest-cli test --serial caminho::teste` antes
+    de culpar a mudança. Sem o `pytest-xdist` instalado, a suíte roda em série,
+    com um aviso.
+
 ## As convenções que o lint reforça
 
 Além das regras automáticas, seguimos convenções que fazem o código respirar:
@@ -364,6 +471,10 @@ Além das regras automáticas, seguimos convenções que fazem o código respira
   são **seus**: quais pastas checar (`mypy apps config`), `mypy_path` apontando
   para a pasta do `manage.py` e `django_settings_module` no caminho de import do
   seu settings.
+- **`tempest-cli`** junta Ruff + mypy + pytest num comando: `tempest-cli fix`
+  conserta, `tempest-cli check` roda lint + fmt-check + tipos + testes parando
+  na primeira falha. Ele lê o seu `pyproject.toml` e só acrescenta o dial
+  `[tool.tempest] typing_strictness` (`lenient` | `standard` | `strict`).
 - Convenções: aspas duplas, tipar tudo, docstrings, imports absolutos, sem
   comentário inline.
 
@@ -371,6 +482,7 @@ Além das regras automáticas, seguimos convenções que fazem o código respira
     - [Ruff](https://docs.astral.sh/ruff/)
     - [mypy](https://mypy.readthedocs.io/)
     - [django-stubs](https://github.com/typeddjango/django-stubs)
+    - [tempest-cli](https://mauriciobenjamin700.github.io/tempest-cli/)
 
 Veja também como contribuir seguindo esses padrões em
 **[Contribuindo](contribuindo.md)**.

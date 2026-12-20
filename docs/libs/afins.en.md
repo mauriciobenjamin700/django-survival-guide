@@ -41,6 +41,70 @@ uv add django-extensions
 python manage.py shell_plus
 ```
 
+### tempest-common — the utility drawer
+
+[`tempest-common`](https://pypi.org/project/tempest-common/) is a collection of
+ready-made, **framework-free** pieces: it depends only on `pydantic` and `httpx` —
+no FastAPI, no SQLAlchemy — so it fits a Django project without pulling in another
+stack. Things every project ends up rewriting:
+
+| Module | What is useful in it |
+| --- | --- |
+| `tempest_common.text` | `normalize_text` (no accents/case/punctuation), `similarity`, `FuzzyIndex` (typo-tolerant search) |
+| `tempest_common.http` | async `HTTPClient` with a `RetryPolicy` and an SSRF guard |
+| `tempest_common.security` | `generate_opaque_token` / `verify_opaque_token`, `PasswordPolicy`, `sign_path` (signed URL), `AttemptThrottle` |
+| `tempest_common.br` | `is_valid_cpf`, `normalize_cpf`, `parse_phone_br`, `UFEnum` |
+| `tempest_common.money` | `parse_currency_br`, `format_currency_br`, `quantize_money` |
+| `tempest_common.logging` | `configure_logging`, `JSONFormatter` (JSON logs) |
+| `tempest_common.flags` | `FeatureFlags` with an in-memory, env or Redis backend |
+
+```bash
+uv add tempest-common
+```
+
+It requires Python 3.12+. The pieces with an extra dependency sit behind extras:
+`[image]` (Pillow), `[totp]` (pyotp + segno), `[password]` (bcrypt) and `[jwt]`
+(PyJWT) — install only what you use.
+
+Example: a post search that finds "primeros pasos com django" even when the reader
+mistypes.
+
+```python
+# apps/blog/search.py
+from tempest_common.text import FuzzyIndex, FuzzyMatch
+
+from apps.blog.models import Post
+
+
+def search_published_titles(query: str, limit: int = 5) -> list[Post]:
+    """Return published posts whose title approximately matches ``query``.
+
+    Titles are normalized (case, accents and punctuation) before matching,
+    so a typo or a missing accent still finds the post.
+
+    Args:
+        query: The text the reader typed in the search box.
+        limit: The maximum number of posts to return.
+
+    Returns:
+        The matching posts, best match first; empty when nothing is close.
+    """
+    index: FuzzyIndex[Post] = FuzzyIndex(
+        (post.title, post) for post in Post.objects.published()
+    )
+    matches: list[FuzzyMatch[Post]] = index.search(query, limit=limit, cutoff=0.8)
+    return [match.value for match in matches]
+```
+
+`FuzzyMatch` carries `key` (the normalized title), `value` (the object) and `score`
+(from 0 to 1). A lower `cutoff` makes the search more forgiving — and noisier.
+
+!!! warning "In-memory index"
+    `FuzzyIndex` lives in the process's memory: loading every post on each search
+    is fine for dozens or hundreds of rows. With thousands, prefer
+    [PostgreSQL search](../referencia/search-postgres.md) (`SearchVector`,
+    `TrigramSimilarity`) and let the database do the work.
+
 ## Configuration
 
 ### django-environ — the key to the secrets
@@ -131,6 +195,7 @@ Cloud storage (S3) and static files in production — covered in
 | --- | --- | --- |
 | django-debug-toolbar | Dev | See SQL/timing/queries (hunt N+1) |
 | django-extensions | Dev | `shell_plus`, diagrams, utilities |
+| tempest-common | Dev | Typo-tolerant search, tokens, Brazilian validators, HTTP with retry |
 | django-environ | Config | Read a typed `.env` |
 | djangorestframework-simplejwt | API | JWT authentication |
 | drf-spectacular | API | OpenAPI/Swagger documentation |
@@ -145,7 +210,9 @@ Cloud storage (S3) and static files in production — covered in
 
 ## Recap
 
-- **Dev**: debug-toolbar (SQL/queries, only under `DEBUG`), extensions (`shell_plus`).
+- **Dev**: debug-toolbar (SQL/queries, only under `DEBUG`), extensions (`shell_plus`),
+  tempest-common (framework-free utilities: `FuzzyIndex`, tokens, Brazilian
+  validators, `HTTPClient` with retry).
 - **Config**: django-environ (typed `.env`).
 - **API**: simplejwt (JWT), drf-spectacular (OpenAPI), cors-headers (separate
   frontend — CORS isn't security).
