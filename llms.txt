@@ -1,0 +1,156 @@
+# Django Survival Guide
+
+> Aprenda Django moderno com tipagem clara, orientação a objetos e zero mágica.
+
+## Início
+
+- [Início](https://mauriciobenjamin700.github.io/django-survival-guide/): Bem-vindo(a)!
+
+## Comece aqui
+
+- [Instalação](https://mauriciobenjamin700.github.io/django-survival-guide/get-started/installation/): Nesta página você vai criar seu próprio projeto Django do zero, na sua máquina, do primeiro comando até a tela de boas-vindas do Django rodando no navegador.
+
+## Fundamentos web (HTML, CSS, JS)
+
+- [Como a web funciona](https://mauriciobenjamin700.github.io/django-survival-guide/frontend/): Antes de HTML, CSS e JS, um mapa: o que acontece quando você abre um site?
+- [HTTP: GET, POST, PUT, DELETE e afins](https://mauriciobenjamin700.github.io/django-survival-guide/frontend/http/): Toda conversa entre navegador e servidor usa o HTTP — o protocolo da web.
+- [HTML do zero](https://mauriciobenjamin700.github.io/django-survival-guide/frontend/html/): HTML (HyperText Markup Language) é a estrutura da página: o texto, as imagens, os links, os formulários — e o que cada pedaço significa.
+- [CSS do zero](https://mauriciobenjamin700.github.io/django-survival-guide/frontend/css/): CSS (Cascading Style Sheets) é a aparência: cor, tamanho, espaço, posição, fonte.
+- [JavaScript do zero](https://mauriciobenjamin700.github.io/django-survival-guide/frontend/javascript/): JavaScript (JS) é o comportamento: reagir a cliques, mudar a página sem recarregar, buscar dados do servidor.
+- [Juntando com Django](https://mauriciobenjamin700.github.io/django-survival-guide/frontend/django-integracao/): Você aprendeu HTML, CSS e JS soltos.
+- [Deixando bonito: Bootstrap, Tailwind e crispy-forms](https://mauriciobenjamin700.github.io/django-survival-guide/frontend/styling/): Seu blog funciona: lista posts, aceita comentários, autentica gente.
+- [Dinamismo com HTMX, Alpine e partials](https://mauriciobenjamin700.github.io/django-survival-guide/frontend/htmx/): Você quer uma página que reage — curtir um post, carregar mais comentários, enviar um formulário — sem recarregar tudo e sem construir uma SPA inteira em React.
+
+## Tutorial - Guia do usuário
+
+- [Configurando o projeto](https://mauriciobenjamin700.github.io/django-survival-guide/tutorial/project-setup/): Antes de escrever qualquer funcionalidade, precisamos entender como um projeto Django é organizado.
+- [Usuário customizado](https://mauriciobenjamin700.github.io/django-survival-guide/tutorial/custom-user/): Antes de modelar qualquer tabela, falta uma decisão — e ela tem prazo de validade.
+- [Modelos e o ORM](https://mauriciobenjamin700.github.io/django-survival-guide/tutorial/models/): Um modelo é uma classe Python que representa uma tabela do banco.
+- [Relações a fundo](https://mauriciobenjamin700.github.io/django-survival-guide/tutorial/relationships/): Você já viu os três tipos de relação nos modelos.
+- [Migrações](https://mauriciobenjamin700.github.io/django-survival-guide/tutorial/migrations/): Você descreveu as tabelas como classes.
+- [Admin do Django](https://mauriciobenjamin700.github.io/django-survival-guide/tutorial/admin/): O Django vem com um painel administrativo completo, gerado automaticamente a partir dos seus modelos.
+- [QuerySets e consultas](https://mauriciobenjamin700.github.io/django-survival-guide/tutorial/querysets/): Um QuerySet representa uma coleção de objetos do banco.
+- [Views baseadas em classe](https://mauriciobenjamin700.github.io/django-survival-guide/tutorial/class-based-views/): Uma view recebe uma requisição e devolve uma resposta.
+- [URLs e rotas](https://mauriciobenjamin700.github.io/django-survival-guide/tutorial/urls/): As views existem, mas o Django precisa saber qual URL chama qual view.
+- [Templates](https://mauriciobenjamin700.github.io/django-survival-guide/tutorial/templates/): Um template é um arquivo HTML com marcações especiais que o Django preenche com dados.
+- [Formulários](https://mauriciobenjamin700.github.io/django-survival-guide/tutorial/forms/): Um formulário no Django faz três coisas: renderiza campos HTML, valida os dados recebidos e os converte em tipos Python.
+- [Paginação](https://mauriciobenjamin700.github.io/django-survival-guide/tutorial/pagination/): Uma lista com 3 posts cabe numa tela.
+- [Mensagens ao usuário](https://mauriciobenjamin700.github.io/django-survival-guide/tutorial/messages/): Depois de criar um post ou enviar um comentário, o usuário merece um retorno: "deu certo!".
+- [Autenticação](https://mauriciobenjamin700.github.io/django-survival-guide/tutorial/authentication/): O Django já vem com um sistema de autenticação completo: modelo de usuário, login/logout, sessões, senhas com hash e controle de permissões.
+- [Código compartilhado entre apps](https://mauriciobenjamin700.github.io/django-survival-guide/tutorial/shared-code/): Você escreveu o mesmo código mais de uma vez.
+
+## Guia avançado
+
+- [API REST com DRF](https://mauriciobenjamin700.github.io/django-survival-guide/advanced/drf/): Até aqui, o blog renderiza HTML no servidor.
+- [DRF a fundo: auth, throttling, versioning e nested](https://mauriciobenjamin700.github.io/django-survival-guide/advanced/drf-advanced/): Na página API REST com DRF você montou o CRUD: serializers, viewsets e routers.
+- [Testes](https://mauriciobenjamin700.github.io/django-survival-guide/advanced/testing/): Código sem teste é código que você tem medo de mudar.
+- [Testes avançados](https://mauriciobenjamin700.github.io/django-survival-guide/advanced/testing-advanced/): Se você já leu a página de Testes, sabe montar um teste com pytest, uma fixture e @pytest.mark.django_db.
+- [Testes E2E com Playwright](https://mauriciobenjamin700.github.io/django-survival-guide/advanced/e2e-playwright/): Os testes que você viu em Testes checam as peças por dentro: um modelo, uma view, um endpoint.
+- [Django sync × async](https://mauriciobenjamin700.github.io/django-survival-guide/advanced/sync-vs-async/): O Django nasceu síncrono: uma requisição ocupa um worker do começo ao fim.
+- [Exemplo assíncrono](https://mauriciobenjamin700.github.io/django-survival-guide/advanced/async-example/): O repositório traz um segundo projeto, example_async/, com o mesmo blog reescrito em Django async.
+- [Projeto real fim-a-fim](https://mauriciobenjamin700.github.io/django-survival-guide/advanced/capstone/): Você já leu cada peça do guia isoladamente: models, views, formulários, API, testes, deploy.
+- [Renomeando sem perder dados](https://mauriciobenjamin700.github.io/django-survival-guide/advanced/safe-renames/): Você já sabe gerar e aplicar migrações.
+- [Nomes que são contratos (renomear sem quebrar)](https://mauriciobenjamin700.github.io/django-survival-guide/advanced/naming-contracts/): Renomear código parece seguro: o editor troca tudo, os testes passam, o import-linter fica verde.
+
+## Referência
+
+- [Visão geral](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/)
+- [Admin](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/admin/): Você quer gerenciar posts sem escrever tela nenhuma: listar com colunas úteis, filtrar por status, buscar por título, e gerar o slug enquanto digita.
+- [Agregação e group by](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/aggregation-groupby/): Quantos posts cada autor tem, e a média de comentários por post — em uma query, sem trazer nada para o Python:
+- [Apps contrib: sitemaps, RSS, humanize, sites, redirects, flatpages](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/contrib-apps/): Essa gaveta é o pacote django.contrib.
+- [Arquivos estáticos e media](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/static-media/): Pensa como criança: o Django tem uma lista de caixas onde procurar brinquedos.
+- [Autenticação e permissões](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/auth/): Só usuários logados criam posts; só o autor edita o dele.
+- [Busca full-text (PostgreSQL)](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/search-postgres/): Você tem um blog e quer uma busca de verdade: o usuário digita "correr maratona" e você quer posts cujo título ou corpo falem disso — ignorando maiúsculas…
+- [Cache](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/cache/): Uma página de "posts mais populares" faz uma query pesada.
+- [Campos customizados](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/custom-fields/): Você quer um campo que, no Python, é sempre maiúsculo — útil para códigos ("abc" vira "ABC" automaticamente).
+- [Chaves primárias compostas](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/composite-keys/): Você tem uma tabela que liga posts a tags (o famoso "through" de um muitos-para-muitos).
+- [Código compartilhado entre apps](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/shared-code/): Segundo app do projeto, e você percebe que vai copiar createdat/updatedat, o mesmo mixin de view e o mesmo filtro de template.
+- [Configuração, ambientes e segredos (12-factor)](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/config-ambientes/): Você tem um settings.py e, sem pensar, escreveu isto:
+- [Consumindo APIs externas (requests/httpx)](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/external-apis/): Seu blog quer mostrar, na página de um post, a temperatura atual da cidade do autor, buscada de um serviço de clima.
+- [Content Security Policy (CSP)](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/csp/): Seu blog mostra comentários dos leitores.
+- [Content types e relações genéricas](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/contenttypes/): Você quer um modelo Like que funcione para posts e comentários e o que vier no futuro — sem uma FK para cada tipo.
+- [Custom user model](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/custom-user/): O User que vem com o Django é ótimo, mas cedo ou tarde você quer guardar algo a mais: um telefone, uma bio, ou logar por e-mail em vez de username.
+- [Deploy](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/deploy/): Você quer pôr o blog no ar com segurança.
+- [Deploy com Docker Compose](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/deploy-docker/): Você quer subir o blog em produção com PostgreSQL, migrações aplicadas e estáticos servidos — tudo com um comando:
+- [Deploy em PaaS (Fly, Railway, Render)](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/deploy-paas/): Você tem o blog rodando com Docker (ver deploy-docker) e quer colocá-lo no ar sem administrar um servidor Linux.
+- [django.contrib.postgres](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/contrib-postgres/): Você tem um Post do blog e quer guardar as tags como uma lista de textos dentro da própria linha — sem criar uma tabela separada.
+- [DRF — serializers e viewsets](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/drf/): Você já tem o blog em HTML.
+- [E-mail e recuperação de senha](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/email-senhas/): Seu blog precisa (1) mandar um e-mail quando um comentário novo chega e (2) deixar o usuário resetar a senha quando esquecer.
+- [Formsets](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/formsets/): Você quer editar vários comentários de um post na mesma página.
+- [Formulários e ModelForm](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/forms/): Leitores enviam comentários.
+- [Generic views e mixins](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/generic-views/): Você quer uma página "Sobre" estática, um atalho que redireciona /blog/ para a home, e um formulário de contato que não salva em modelo nenhum.
+- [Gerando arquivos: PDF e CSV](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/file-generation/): O usuário clica em "Exportar posts" e recebe um arquivo posts.csv que abre no Excel.
+- [Herança de modelos e managers](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/model-inheritance/): Quase todo modelo precisa de createdat e updatedat.
+- [i18n e traduções](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/i18n/): Você tem um texto no template e quer que ele apareça em PT ou EN conforme o usuário.
+- [Logging e report de erros](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/logging/): Sua view de criação de post às vezes falha e você não sabe por quê.
+- [Management commands](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/management-commands/): Você quer popular o blog com dados de teste rodando python manage.py seed_blog.
+- [Middleware](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/middleware/): Você quer medir quanto tempo cada requisição demora e colocar isso num cabeçalho da resposta — sem tocar em nenhuma view.
+- [Models — campos](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/models-fields/): Você quer guardar posts de um blog.
+- [Models — Meta](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/models-meta/): Seus posts aparecem fora de ordem, o nome da tabela ficou feio, e você quer impedir dois posts com o mesmo título do mesmo autor.
+- [Motores de template (DTL × Jinja2)](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/template-engines/): Você quer saber qual motor está renderizando suas páginas e como o Django o encontra.
+- [Observabilidade: erros, logs estruturados e métricas](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/observability/): Seu blog está no ar.
+- [Organizando HTML, CSS e JS](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/organizando-assets/): Você tem o app blog e quer pôr um style.css, um blog.js e as páginas HTML.
+- [ORM avançado (expressions)](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/orm-expressions/): Você quer, numa query só, cada post com seu número de comentários e um rótulo "popular/normal" — sem trazer nada para o Python e contar na mão:
+- [ORM avançado II: multi-DB, raw SQL, bulk e data migrations](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/advanced-db/): Seu blog cresceu.
+- [Padrões do mundo real](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/real-world-patterns/): Tutoriais de Django ensinam a botar tudo na view: Post.objects.create(...), enviar e-mail, cobrar o cartão, tudo no mesmo def post(self, request).
+- [Performance e otimização](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/performance/): Você lista 30 posts e mostra o nome do autor de cada um.
+- [Permissões a fundo (e object-level)](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/permissions/): No blog, qualquer editor logado pode criar posts, mas só quem tem a etiqueta certa pode publicar (uma ação de negócio que não é "criar" nem "editar").
+- [QuerySet API](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/querysets-api/): Você quer os posts publicados de um autor, mais novos primeiro, já trazendo o autor junto para não fazer mil consultas:
+- [Referência de API (código)](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/api/): ::: apps.core.models
+- [Segurança a fundo](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/security/): Você terminou o blog e vai colocar no ar.
+- [Sessions e messages](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/sessions-messages/): Pensa como criança: cada bilhetinho tem uma cor conforme o tom.
+- [Settings](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/settings/): Você quer o mesmo código rodando em dois lugares: no seu PC (banco simples, erros detalhados) e em produção (banco real, seguro).
+- [Signals](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/signals/): Toda vez que um User é criado, você quer criar automaticamente o perfil Author dele.
+- [Storages (armazenamento)](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/storages/): Em desenvolvimento os uploads ficam no disco; em produção, na Amazon S3.
+- [Tasks framework (background nativo)](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/tasks/): O Django 6.0 trouxe, de fábrica (via DEP 14), um jeito padrão de definir e enfileirar tarefas de segundo plano: o módulo django.tasks.
+- [Template partials](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/template-partials/): Novidade do Django 6.0: agora dá para definir e reusar fragmentos de template sem criar um arquivo separado para cada um.
+- [Templates](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/templates/): A view manda uma lista de posts.
+- [Testes a fundo](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/testing/): Você quer garantir que um post publicado ganha published_at, que a página abre, e que a API bloqueia quem não está logado.
+- [Transações](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/transactions/): Transferir saldo entre duas contas: tirar de uma e pôr na outra.
+- [Upload de arquivos e respostas condicionais (ETag)](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/file-uploads/): Um usuário envia o avatar num formulário.
+- [URLs e conversores](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/urls/): Você quer que /posts/ola-mundo/ mostre o post de slug ola-mundo, e que /posts/42/ não seja aceito como slug.
+- [Validators e validação](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/validators/): Você quer que a nota de um comentário fique entre 0 e 5, e que um apelido não contenha espaços.
+- [Views baseadas em classe](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/views-cbv/): Você quer uma página que lista posts publicados, paginada de 10 em 10, e que filtra por tag.
+- [Views baseadas em função](https://mauriciobenjamin700.github.io/django-survival-guide/referencia/views-fbv/): Este guia prefere views baseadas em classe, mas o Django suporta os dois estilos — e muita gente prefere funções: são explícitas, lineares e fáceis de ler de…
+
+## Bibliotecas do ecossistema
+
+- [Visão geral](https://mauriciobenjamin700.github.io/django-survival-guide/libs/): O Django faz muito sozinho, mas a comunidade construiu bibliotecas que resolvem problemas comuns sem você reinventar a roda: login social, tarefas em segundo…
+- [Afins (catálogo)](https://mauriciobenjamin700.github.io/django-survival-guide/libs/afins/): Além das grandes (allauth, Celery, Channels), há um punhado de bibliotecas que aparecem em quase todo projeto Django sério.
+- [Stack de produção: libs que andam juntas](https://mauriciobenjamin700.github.io/django-survival-guide/libs/production-stack/): As outras páginas desta seção apresentam uma biblioteca por vez.
+- [Celery](https://mauriciobenjamin700.github.io/django-survival-guide/libs/celery/): Algumas tarefas são lentas: enviar e-mail, gerar um PDF, processar um vídeo, chamar uma API externa.
+- [Django Channels](https://mauriciobenjamin700.github.io/django-survival-guide/libs/channels/): O ciclo normal do Django é: chega uma requisição, sai uma resposta, fim.
+- [django-allauth](https://mauriciobenjamin700.github.io/django-survival-guide/libs/allauth/): O Django traz login por usuário/senha.
+- [django-filter](https://mauriciobenjamin700.github.io/django-survival-guide/libs/django-filter/): Listagens quase sempre precisam de filtros: "posts da tag django", "pedidos entre duas datas", "produtos acima de R$ 50".
+- [Multi-tenancy com django-tenants](https://mauriciobenjamin700.github.io/django-survival-guide/libs/django-tenants/): Em Padrões do mundo real você viu as duas famílias de multi-tenancy e o código da mais simples: banco compartilhado com uma FK de tenant em cada linha.
+- [django-ninja (API moderna)](https://mauriciobenjamin700.github.io/django-survival-guide/libs/django-ninja/): Você já viu como expor os modelos do blog como API REST usando o DRF.
+- [GraphQL com Strawberry Django](https://mauriciobenjamin700.github.io/django-survival-guide/libs/graphql/): Numa API REST, o servidor decide o que cada endpoint devolve.
+- [Libs de dados: histórico, auditoria, import-export, tags e árvores](https://mauriciobenjamin700.github.io/django-survival-guide/libs/data-libs/): Voltando ao mapa do ecossistema: allauth cuida do login, Celery das tarefas, Channels do tempo real.
+- [Libs de UI: unfold, tables2, WYSIWYG, vite e componentes](https://mauriciobenjamin700.github.io/django-survival-guide/libs/ui-libs/): O Django já vem com um admin funcional e um sistema de templates que renderiza HTML.
+- [Pagamentos com Stripe](https://mauriciobenjamin700.github.io/django-survival-guide/libs/payments-stripe/): Cobrar dinheiro de verdade dá medo — e com razão.
+- [Scraping com Selenium](https://mauriciobenjamin700.github.io/django-survival-guide/libs/scraping-selenium/): Às vezes o dado que você precisa não vem numa API bonitinha — está numa página web, renderizada por JavaScript, escondido atrás de cliques e rolagens.
+- [Serviços em contêiner](https://mauriciobenjamin700.github.io/django-survival-guide/libs/containers/): Um projeto Django "de gente grande" quase nunca é só o app: tem banco, cache, fila de mensagens, armazenamento de arquivos, worker de tarefas.
+- [SSE — Server-Sent Events](https://mauriciobenjamin700.github.io/django-survival-guide/libs/sse/): Quer o servidor empurrar atualizações para o navegador (notificações, um feed ao vivo, progresso de uma tarefa) sem o cliente ficar perguntando toda hora?
+- [Web Push](https://mauriciobenjamin700.github.io/django-survival-guide/libs/webpush/): SSE e WebSocket só entregam enquanto a aba está aberta.
+
+## Receitas (guia de exemplos)
+
+- [Visão geral](https://mauriciobenjamin700.github.io/django-survival-guide/receitas/): A seção Bibliotecas do ecossistema explica o que cada lib faz e Stack de produção mostra quais andam juntas.
+- [API](https://mauriciobenjamin700.github.io/django-survival-guide/receitas/api/): As páginas de DRF e DRF a fundo ensinam como cada peça funciona.
+- [Segurança do login](https://mauriciobenjamin700.github.io/django-survival-guide/receitas/login-security/): O Stack de produção mostra quais libs de login andam juntas e em que ordem entram no settings.
+- [Background e tempo real](https://mauriciobenjamin700.github.io/django-survival-guide/receitas/background/): As páginas de Celery e Channels ensinam o básico de cada lib.
+- [Dados e auditoria](https://mauriciobenjamin700.github.io/django-survival-guide/receitas/data-audit/): A página Libs de dados apresenta o catálogo: o que cada biblioteca faz e o "olá, mundo" dela.
+- [Admin turbinado](https://mauriciobenjamin700.github.io/django-survival-guide/receitas/admin/): Em projeto pequeno, o admin é um CRUD de conveniência.
+- [Documentos](https://mauriciobenjamin700.github.io/django-survival-guide/receitas/documents/): Todo sistema de verdade, cedo ou tarde, precisa sair da tela: um relatório em Excel para o financeiro, um PDF para imprimir, um certificado em Word, uma…
+- [Brasil](https://mauriciobenjamin700.github.io/django-survival-guide/receitas/brazil/): Todo sistema brasileiro esbarra nas mesmas coisas: CPF com e sem ponto, CNPJ que agora pode ter letra, telefone com e sem DDD, data em dd/mm/aaaa, R$ 1.234,56…
+- [Integrações externas](https://mauriciobenjamin700.github.io/django-survival-guide/receitas/integrations/): Todo sistema Django de produção conversa com alguém de fora: uma API de moderação, um provedor de newsletter, um serviço SOAP antigo, um bucket S3.
+- [Testes e dev](https://mauriciobenjamin700.github.io/django-survival-guide/receitas/testing-dev/): Esta página junta as receitas que deixam a suíte rápida, determinística e honesta, e as ferramentas que você liga no dia a dia para descobrir por que uma…
+- [IA](https://mauriciobenjamin700.github.io/django-survival-guide/receitas/ai/): Chamar um modelo de linguagem é fácil: três linhas com o SDK.
+
+## Sobre
+
+- [CI/CD e pre-commit](https://mauriciobenjamin700.github.io/django-survival-guide/sobre/ci-cd/): Escrever código bom é metade do trabalho.
+- [Como foi feito](https://mauriciobenjamin700.github.io/django-survival-guide/sobre/making-of/): Uma olhada nos bastidores: as decisões por trás do guia e do projeto de exemplo.
+- [Contribuindo](https://mauriciobenjamin700.github.io/django-survival-guide/sobre/contribuindo/): Quer melhorar o guia — corrigir um erro, traduzir, adicionar uma página?
+- [Lint e boas práticas](https://mauriciobenjamin700.github.io/django-survival-guide/sobre/lint/): Código de estudo é lido por muita gente — então precisa ser consistente e legível.
+- [Usando o guia com IA](https://mauriciobenjamin700.github.io/django-survival-guide/sobre/llms/): Quer pedir ao seu assistente de IA para escrever código Django no padrão deste guia — com tipagem clara, views baseadas em classe, uv e zero mágica?
