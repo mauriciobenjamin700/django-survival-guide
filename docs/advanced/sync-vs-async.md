@@ -115,6 +115,37 @@ uvicorn config.asgi:application
     compatibilidade e o ganho de concorrência **some**. Async pede um servidor
     **ASGI** (Uvicorn/Daphne). Ver [deploy](../referencia/deploy.md).
 
+## Vindo do FastAPI?
+
+Quem migra do **FastAPI** costuma perguntar: *"o Django async entrega a mesma
+performance do FastAPI?"*. A resposta curta é: **depende de onde está a espera**
+— e há uma diferença importante na camada de banco de dados.
+
+### Driver nativo × wrapper em thread
+
+- **FastAPI + SQLAlchemy 2.0 async + `asyncpg`:** o I/O com o banco é
+  **não-bloqueante nativo** do início ao fim, direto no event loop.
+- **Django ORM async (`aget`, `acreate`, `afirst`, `acount`, `aexists`, `asave`,
+  `adelete`, `async for`):** a API é assíncrona, mas **por baixo dos panos** o
+  ORM ainda envolve o driver síncrono do banco em **threads (`sync_to_async`)**.
+
+### Impacto prático na escolha
+
+| Cenário | Recomendação / Realidade |
+| --- | --- |
+| CRUD comum (maioria das APIs REST) | O gargalo costuma ser banco e rede; a diferença prática é pequena |
+| Altíssima concorrência de I/O puro no mesmo worker | FastAPI + `asyncpg` tem overhead menor e escala mais conexões por worker |
+| Chamadas externas em paralelo (`httpx.AsyncClient`), SSE e WebSockets | Django async (ASGI/Uvicorn) resolve muito bem |
+| Ergonomia parecida com FastAPI (Pydantic, Swagger, `async def`) | Use **[django-ninja](../libs/django-ninja.md)** em vez do DRF (que é essencialmente síncrono) |
+
+!!! tip "Regra prática de decisão"
+    - Não force `async def` no projeto Django inteiro só por hábito de FastAPI.
+    - Use `async def` onde há espera real de I/O em paralelo (APIs externas,
+      SSE/WebSocket) ou junto do [django-ninja](../libs/django-ninja.md).
+    - Se o projeto exigir um **driver de banco 100% assíncrono** para máxima
+      concorrência de I/O por worker, tenha em mente que essa é uma limitação
+      atual do Django ORM em comparação ao SQLAlchemy 2.0 + `asyncpg`.
+
 ## Recapitulando
 
 - Async = mais **concorrência** sob I/O, não mais velocidade de CPU. A maioria
@@ -123,6 +154,8 @@ uvicorn config.asgi:application
   ASGI para valer.
 - ORM async: prefixo `a` (`aget`/`acreate`/`asave`) e `async for`; materialize
   listas e pré-carregue relações antes do template.
+- Diferente do SQLAlchemy 2.0 async + `asyncpg`, o ORM async do Django ainda
+  envolve o driver síncrono em threads (`sync_to_async`).
 - Cuidado com `SynchronousOnlyOperation`; use `sync_to_async`/`async_to_sync`
   para cruzar os mundos.
 - CPU-bound → Celery, não async.

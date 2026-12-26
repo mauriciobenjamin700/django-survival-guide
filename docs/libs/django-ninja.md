@@ -279,8 +279,9 @@ async def get_post(request, post_id: int) -> Post:
     Uma operação `async def` só ganha concorrência de verdade quando servida por
     um servidor **ASGI** (uvicorn, daphne, hypercorn). Sob WSGI ela ainda
     funciona, mas o Django a executa numa thread — sem o ganho do loop de
-    eventos. Veja
-    [sync vs async](../advanced/sync-vs-async.md) para o panorama.
+    eventos. Mesmo sob ASGI, o ORM async do Django ainda envolve o driver
+    síncrono em threads (`sync_to_async`), diferente de SQLAlchemy 2.0 +
+    `asyncpg`. Veja [sync vs async — Vindo do FastAPI?](../advanced/sync-vs-async.md#vindo-do-fastapi).
 
 ### Autenticação
 
