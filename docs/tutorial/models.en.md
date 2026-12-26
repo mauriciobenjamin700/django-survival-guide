@@ -592,6 +592,12 @@ forgotten `on_delete` or a misconfigured field shows up right here.
     the **model**. That keeps the logic next to the data and reusable across
     views, templates and tests.
 
+!!! tip "Coming from SQLAlchemy?"
+    Surprised you don't need to spell out `nullable=False`, `primary_key=True`,
+    or `index=True` on FKs? See the comparison of defaults and equivalent
+    metadata (`db_default`, `db_comment`, `CheckConstraint`) in
+    **[Model fields — Coming from SQLAlchemy?](../referencia/models-fields.md#coming-from-sqlalchemy)**.
+
 !!! quote "📖 In the official docs"
     - [Models](https://docs.djangoproject.com/en/stable/topics/db/models/) — the models guide
     - [Model Meta options](https://docs.djangoproject.com/en/stable/ref/models/options/) — **every** `class Meta` option

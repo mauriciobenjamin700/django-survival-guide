@@ -591,6 +591,12 @@ Deve responder `System check identified no issues`. Erro de nome de classe,
     moram no **modelo**. Assim a lógica fica perto dos dados e é reaproveitável
     em views, templates e testes.
 
+!!! tip "Vindo do SQLAlchemy?"
+    Estranhou não precisar escrever `nullable=False`, `primary_key=True` ou
+    `index=True` nas FKs? Veja a comparação de defaults e metadados equivalentes
+    (`db_default`, `db_comment`, `CheckConstraint`) em
+    **[Campos de modelo — Vindo do SQLAlchemy?](../referencia/models-fields.md#vindo-do-sqlalchemy)**.
+
 !!! quote "📖 Na documentação oficial"
     - [Models](https://docs.djangoproject.com/en/stable/topics/db/models/) — o guia de modelos
     - [Model Meta options](https://docs.djangoproject.com/en/stable/ref/models/options/) — **todas** as opções da `class Meta`

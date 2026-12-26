@@ -42,6 +42,7 @@ in the official docs — here, one at a time.
 | `null` | The column accepts `NULL` in the **database** | `False` |
 | `blank` | The field can be left empty during **form validation** | `False` |
 | `default` | Value used when nothing is provided (value or callable) | — |
+| `db_default` | Default value stored in the **database** (literal or DB expression) | — |
 | `unique` | No other record can have the same value | `False` |
 | `db_index` | Creates an index on the column (faster lookups) | `False` |
 | `primary_key` | Makes this field the primary key | `False` |
@@ -231,6 +232,102 @@ Values for `on_delete`:
 !!! danger "`on_delete` is required on `ForeignKey`/`OneToOneField`"
     Without it, Django won't even let you create the model. Always ask yourself:
     "if the parent disappears, what happens to the child?"
+
+### Coming from SQLAlchemy?
+
+Developers coming from **SQLAlchemy** often find Django model declarations
+surprisingly terse (e.g. `models.IntegerField()`, `models.CharField(max_length=50)`),
+because SQLAlchemy typically spells out `nullable=False`, `index=True`,
+`server_default=...`, and `comment=...` on every `mapped_column()`.
+
+The reason is that Django starts from **opinionated defaults** — and exposes the
+explicit equivalents for the cases where you need to go beyond them.
+
+#### What Django already assumes by default
+
+| SQLAlchemy (explicit) | Django (implicit default) |
+| --- | --- |
+| `nullable=False` | `null=False` |
+| `primary_key=True` (`id`) | Created automatically (`BigAutoField`) |
+| `index=True` on FK | `ForeignKey` already creates `db_index=True` |
+| `TIMESTAMP(timezone=True)` | `DateTimeField` is timezone-aware when `USE_TZ = True` |
+| `mapped_column("col")` | Uses the attribute name (or `<attr>_id` on FK) |
+
+#### Equivalent metadata in Django (and when to use it)
+
+- **`db_default=...`** → equivalent to SQLAlchemy's `server_default`: goes into
+  the database schema (accepts a literal or a DB expression such as `Now()`),
+  unlike `default=...`, which only runs in Python.
+- **`db_comment="..."`** → equivalent to `comment=` on `mapped_column()`
+  (stored on PostgreSQL, MySQL, MariaDB, and Oracle; ignored on SQLite).
+- **`db_index=True` / `unique=True`** → useful on non-FK columns used in filters
+  and ordering (e.g. `status`, `published_at`).
+- **`db_column="..."`** → maps a different column name than the Python attribute.
+- **`verbose_name="..."` and `help_text="..."`** → metadata used by Admin,
+  Forms, and DRF.
+- **More specific field types** → e.g. `PositiveIntegerField` instead of
+  `IntegerField` for values that cannot be negative (generates `CHECK (>= 0)` on
+  databases that support check constraints).
+- **`choices=` with `models.TextChoices`** → replaces a loose `CharField` with
+  a typed enum.
+- **`validators=[...]` vs `CheckConstraint`** → `validators` run in Python
+  (`full_clean()`, Forms, Admin; `save()` does **not** run them). To enforce a
+  rule in the database, declare `constraints` with `CheckConstraint(condition=...,
+  name=...)` in `class Meta` (see [model Meta](models-meta.md)).
+
+#### Practical example in the blog domain
+
+```python
+# apps/blog/models.py
+from django.db import models
+from django.db.models import Q
+
+
+class PostStatus(models.TextChoices):
+    """Publication state of a blog post."""
+
+    DRAFT = "draft", "Draft"
+    PUBLISHED = "published", "Published"
+
+
+class Post(models.Model):
+    """Blog post demonstrating explicit column metadata."""
+
+    title = models.CharField(max_length=200, verbose_name="Title")
+    reading_minutes = models.PositiveIntegerField(
+        verbose_name="Reading time (minutes)",
+        db_comment="Estimated reading time in minutes.",
+    )
+    status = models.CharField(
+        max_length=10,
+        choices=PostStatus.choices,
+        default=PostStatus.DRAFT,
+        db_default=PostStatus.DRAFT,
+        db_index=True,
+    )
+    published_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "blog_post"
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(reading_minutes__lte=240),
+                name="blog_post_reading_minutes_max",
+            ),
+        ]
+```
+
+!!! info "`default` and `db_default` together"
+    `default=PostStatus.DRAFT` fills the attribute **in Python** when you
+    instantiate the object before saving. `db_default=PostStatus.DRAFT` writes
+    `DEFAULT 'draft'` **into the database**, also covering direct SQL inserts
+    or writes from another service.
+
+!!! tip "Rule of thumb"
+    Avoid repeating what is already the default (`null=False`, `db_index=True`
+    on `ForeignKey`) so your models stay clean. Add metadata only when it
+    expresses a business rule or adds value for the database, the Admin, or the
+    UI.
 
 !!! quote "📖 In the official docs"
     - [Model field reference](https://docs.djangoproject.com/en/stable/ref/models/fields/)

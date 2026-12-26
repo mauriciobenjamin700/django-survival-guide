@@ -42,6 +42,7 @@ doc oficial — aqui, um de cada vez.
 | `null` | A coluna aceita `NULL` no **banco** | `False` |
 | `blank` | O campo pode ficar vazio na **validação de formulário** | `False` |
 | `default` | Valor usado quando nada é informado (valor ou callable) | — |
+| `db_default` | Valor padrão gravado no **banco** (literal ou expressão de DB) | — |
 | `unique` | Nenhum outro registro pode ter o mesmo valor | `False` |
 | `db_index` | Cria um índice na coluna (buscas mais rápidas) | `False` |
 | `primary_key` | Torna este campo a chave primária | `False` |
@@ -231,6 +232,102 @@ Valores de `on_delete`:
 !!! danger "`on_delete` é obrigatório em `ForeignKey`/`OneToOneField`"
     Sem ele, o Django nem deixa criar o modelo. Pergunte-se sempre: "se o pai
     sumir, o que acontece com o filho?"
+
+### Vindo do SQLAlchemy?
+
+Quem vem do **SQLAlchemy** costuma achar estranho declarar campos no Django ORM
+com tão poucos metadados explícitos (ex.: `models.IntegerField()`,
+`models.CharField(max_length=50)`), já que lá é comum escrever `nullable=False`,
+`index=True`, `server_default=...` e `comment=...` em cada `mapped_column()`.
+
+O motivo é que o Django parte de **defaults opinativos** — e oferece os
+equivalentes explícitos só quando você precisa fugir do padrão.
+
+#### O que o Django já assume por padrão
+
+| SQLAlchemy (explícito) | Django (implícito por padrão) |
+| --- | --- |
+| `nullable=False` | `null=False` |
+| `primary_key=True` (`id`) | Criado automaticamente (`BigAutoField`) |
+| `index=True` em FK | `ForeignKey` já cria `db_index=True` |
+| `TIMESTAMP(timezone=True)` | `DateTimeField` já é timezone-aware com `USE_TZ = True` |
+| `mapped_column("col")` | Assume o nome do atributo (ou `<attr>_id` em FK) |
+
+#### Metadados equivalentes no Django (quando usar)
+
+- **`db_default=...`** → equivale ao `server_default` do SQLAlchemy: vai para o
+  schema do banco (aceita literal ou expressão como `Now()`), diferente de
+  `default=...`, que roda apenas em Python.
+- **`db_comment="..."`** → equivale ao `comment=` de `mapped_column()` (grava o
+  comentário no PostgreSQL, MySQL, MariaDB e Oracle; é ignorado no SQLite).
+- **`db_index=True` / `unique=True`** → útil em campos não-FK usados em filtros
+  e ordenações (ex.: `status`, `published_at`).
+- **`db_column="..."`** → mapeia um nome de coluna diferente do atributo Python.
+- **`verbose_name="..."` e `help_text="..."`** → metadados usados pelo Admin,
+  Forms e DRF.
+- **Tipos mais específicos** → ex.: `PositiveIntegerField` no lugar de
+  `IntegerField` para valores que não podem ser negativos (gera `CHECK (>= 0)`
+  nos bancos que suportam check constraints).
+- **`choices=` com `models.TextChoices`** → substitui `CharField` solto por um
+  enum tipado.
+- **`validators=[...]` × `CheckConstraint`** → `validators` valida em Python
+  (`full_clean()`, Forms, Admin; `save()` **não** os executa). Para garantir a
+  regra no banco, declare `constraints` com `CheckConstraint(condition=...,
+  name=...)` na `class Meta` (veja [Meta do modelo](models-meta.md)).
+
+#### Exemplo prático no domínio do blog
+
+```python
+# apps/blog/models.py
+from django.db import models
+from django.db.models import Q
+
+
+class PostStatus(models.TextChoices):
+    """Publication state of a blog post."""
+
+    DRAFT = "draft", "Draft"
+    PUBLISHED = "published", "Published"
+
+
+class Post(models.Model):
+    """Blog post demonstrating explicit column metadata."""
+
+    title = models.CharField(max_length=200, verbose_name="Title")
+    reading_minutes = models.PositiveIntegerField(
+        verbose_name="Reading time (minutes)",
+        db_comment="Estimated reading time in minutes.",
+    )
+    status = models.CharField(
+        max_length=10,
+        choices=PostStatus.choices,
+        default=PostStatus.DRAFT,
+        db_default=PostStatus.DRAFT,
+        db_index=True,
+    )
+    published_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "blog_post"
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(reading_minutes__lte=240),
+                name="blog_post_reading_minutes_max",
+            ),
+        ]
+```
+
+!!! info "`default` e `db_default` juntos"
+    `default=PostStatus.DRAFT` preenche o atributo **em Python** ao instanciar
+    o objeto antes de salvar. `db_default=PostStatus.DRAFT` escreve o
+    `DEFAULT 'draft'` **no banco**, protegendo também inserts feitos direto por
+    SQL ou por outro serviço.
+
+!!! tip "Regra prática"
+    Evite repetir o que já é padrão (`null=False`, `db_index=True` em
+    `ForeignKey`) para manter o modelo limpo. Adicione metadados apenas quando
+    eles expressam uma regra de negócio ou agregam valor para o banco, o Admin
+    ou a UI.
 
 !!! quote "📖 Na documentação oficial"
     - [Model field reference](https://docs.djangoproject.com/en/stable/ref/models/fields/)
