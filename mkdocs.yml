@@ -209,7 +209,7 @@ plugins:
             "Libs de dados: histórico, auditoria, import-export, tags e árvores": "Data libraries: history, audit, import-export, tags and trees"
             django-ninja (API moderna): django-ninja (modern API)
             GraphQL com Strawberry Django: GraphQL with Strawberry Django
-            "Libs de UI: unfold, tables2, WYSIWYG e vite": "UI libraries: unfold, tables2, WYSIWYG and vite"
+            "Libs de UI: unfold, tables2, WYSIWYG, vite e componentes": "UI libraries: unfold, tables2, WYSIWYG, vite and components"
             Pagamentos com Stripe: Payments with Stripe
             Scraping com Selenium: Scraping with Selenium
             CI/CD e pre-commit: CI/CD and pre-commit
@@ -326,7 +326,7 @@ nav:
       - django-ninja (API moderna): libs/django-ninja.md
       - GraphQL com Strawberry Django: libs/graphql.md
       - "Libs de dados: histórico, auditoria, import-export, tags e árvores": libs/data-libs.md
-      - "Libs de UI: unfold, tables2, WYSIWYG e vite": libs/ui-libs.md
+      - "Libs de UI: unfold, tables2, WYSIWYG, vite e componentes": libs/ui-libs.md
       - Pagamentos com Stripe: libs/payments-stripe.md
       - Scraping com Selenium: libs/scraping-selenium.md
       - Serviços em contêiner: libs/containers.md
