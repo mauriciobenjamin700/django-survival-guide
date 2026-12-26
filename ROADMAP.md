@@ -6,10 +6,12 @@ testdriven.io, roadmap.sh — e o ecossistema real: State of Django 2025, django
 awesome-django).
 
 **Legenda:** `[6.0]` novidade do Django 6.0 · `[plan]` já estava no backlog ·
-`[novo]` descoberto na pesquisa · níveis: 🟢 iniciante · 🟡 intermediário · 🔴 avançado.
+`[novo]` descoberto na pesquisa · níveis: 🟢 iniciante · 🟡 intermediário · 🔴 avançado ·
+status: ✅ coberto em `docs/` · ⏳ pendente.
 
-> Já cobrimos ~72 páginas (fundamentos web, tutorial, referência, DRF, async,
-> bibliotecas, sobre). Este roadmap é só o que **falta**.
+> **Auditoria (2026-12-26):** quase todo o roadmap já foi implementado em
+> `docs/`. Restam apenas **componentes via `django-cotton`/`django-components`**
+> (P4) e **screenshots renderizados com Playwright** (P8).
 
 ---
 
@@ -17,106 +19,101 @@ awesome-django).
 
 Um guia que se diz de Django 6.0/2026 sem isto nasce desatualizado.
 
-| Tópico | Por quê | Nível |
-| --- | --- | --- |
-| `[6.0]` **Tasks framework** (background nativo) | Fila de tarefas no core (DEP 14); reposicionar Celery como "quando você cresce" | 🟡 |
-| `[6.0]` **Content Security Policy nativa** (`django.middleware.csp`) | Segurança moderna no core (nonces/CSP) | 🟡 |
-| `[6.0]` **Template partials** (`{% partialdef %}`/`{% partial %}`) | Componentes reutilizáveis; casa com HTMX | 🟢🟡 |
-| `[6.0]` **Composite primary keys** | Chaves compostas no ORM (relações, forms, validação) | 🔴 |
+| Status | Tópico | Onde está | Nível |
+| --- | --- | --- | --- |
+| ✅ | `[6.0]` **Tasks framework** (background nativo) | `docs/referencia/tasks.md` | 🟡 |
+| ✅ | `[6.0]` **Content Security Policy nativa** (`django.middleware.csp`) | `docs/referencia/csp.md` | 🟡 |
+| ✅ | `[6.0]` **Template partials** (`{% partialdef %}`/`{% partial %}`) | `docs/referencia/template-partials.md` | 🟢🟡 |
+| ✅ | `[6.0]` **Composite primary keys** | `docs/referencia/composite-keys.md` | 🔴 |
 
 ## P1 — Fundamentos ausentes (must-have universal)
 
-Citados por **todas** as fontes; hoje não cobertos ou rasos.
+Citados por **todas** as fontes; antes ausentes ou rasos.
 
-| Tópico | Por quê | Nível |
-| --- | --- | --- |
-| `[novo]` **Custom user model (cedo!)** | `AbstractUser`/`AbstractBaseUser`; trocar depois é doloroso — todo livro manda fazer antes da 1ª migração | 🟡 |
-| `[novo]` **Reset/troca de senha + envio de e-mail** | `PasswordReset*` views, tokens, templates de e-mail; `topics/email` (SMTP/console) | 🟢🟡 |
-| `[novo]` **Segurança a fundo** | `SecurityMiddleware`, HTTPS/HSTS/SSL redirect, clickjacking, `django.core.signing`, password hashers (Argon2), `check --deploy` | 🟡🔴 |
-| `[plan]` **Permissões detalhadas** + `[novo]` object-level | model/custom perms, grupos, `{% if perms %}`, mixins/decorators + **django-guardian**/**django-rules** (linha) | 🟡 |
-| `[novo]` **Config/12-factor** | env vars/secrets fora do VCS, split settings (base/dev/prod), estrutura de projeto p/ escalar | 🟡 |
-| `[novo]` **Logging + error reporting** | `LOGGING` dictConfig, níveis, `AdminEmailHandler`, `@sensitive_variables` | 🟡 |
-| `[plan]` **Performance & otimização** | N+1, `select/prefetch_related`, `Prefetch`, `bulk_create/update`, índices, `topics/db/optimization`, debug-toolbar/silk | 🟡 |
+| Status | Tópico | Onde está | Nível |
+| --- | --- | --- | --- |
+| ✅ | `[novo]` **Custom user model (cedo!)** | `docs/tutorial/custom-user.md`, `docs/referencia/custom-user.md` | 🟡 |
+| ✅ | `[novo]` **Reset/troca de senha + envio de e-mail** | `docs/referencia/email-senhas.md` | 🟢🟡 |
+| ✅ | `[novo]` **Segurança a fundo** | `docs/referencia/security.md` | 🟡🔴 |
+| ✅ | `[plan]` **Permissões detalhadas** + `[novo]` object-level | `docs/referencia/permissions.md` | 🟡 |
+| ✅ | `[novo]` **Config/12-factor** | `docs/referencia/config-ambientes.md` | 🟡 |
+| ✅ | `[novo]` **Logging + error reporting** | `docs/referencia/logging.md` | 🟡 |
+| ✅ | `[plan]` **Performance & otimização** | `docs/referencia/performance.md` | 🟡 |
 
 ## P2 — ORM/dados avançado + apps contrib
 
-| Tópico | Por quê | Nível |
-| --- | --- | --- |
-| `[novo]` **Herança de modelos** (abstract/multi-table/proxy) + **custom managers** | Base de reuso de modelos | 🟡 |
-| `[novo]` **Full-text search (Postgres)** | `SearchVector/Query/Rank`, trigram — padrão antes de Elastic | 🟡🔴 |
-| `[novo]` **Multi-DB + routers, raw SQL, data migrations (`RunPython`), fixtures, `GeneratedField`** | Cenários reais de produção/legado | 🟡🔴 |
-| `[novo]` **`django.contrib.postgres`** | `ArrayField`, `JSONField` PG, ranges, índices PG | 🔴 |
-| `[novo]` **Apps contrib**: sitemaps, syndication (RSS/Atom), humanize, sites, redirects, flatpages | Recursos prontos que quase ninguém ensina | 🟢🟡 |
-| `[novo]` **Libs de dados**: model-utils, simple-history/auditlog/reversion, import-export, taggit, mptt/treebeard, money, phonenumber | Staples do dia a dia (State of Django) | 🟡 |
+| Status | Tópico | Onde está | Nível |
+| --- | --- | --- | --- |
+| ✅ | `[novo]` **Herança de modelos** (abstract/multi-table/proxy) + **custom managers** | `docs/referencia/model-inheritance.md` | 🟡 |
+| ✅ | `[novo]` **Full-text search (Postgres)** | `docs/referencia/search-postgres.md` | 🟡🔴 |
+| ✅ | `[novo]` **Multi-DB + routers, raw SQL, data migrations (`RunPython`), fixtures, `GeneratedField`** | `docs/referencia/advanced-db.md` | 🟡🔴 |
+| ✅ | `[novo]` **`django.contrib.postgres`** | `docs/referencia/contrib-postgres.md` | 🔴 |
+| ✅ | `[novo]` **Apps contrib**: sitemaps, syndication (RSS/Atom), humanize, sites, redirects, flatpages | `docs/referencia/contrib-apps.md` | 🟢🟡 |
+| ✅ | `[novo]` **Libs de dados**: model-utils, simple-history/auditlog/reversion, import-export, taggit, mptt/treebeard, money, phonenumber | `docs/libs/data-libs.md`, `docs/receitas/data-audit.md` | 🟡 |
 
 ## P3 — API moderna
 
-| Tópico | Por quê | Nível |
-| --- | --- | --- |
-| `[novo]` **DRF a fundo** | auth (Token/JWT/Session), throttling, versioning, nested serializers/routers (temos DRF básico + simplejwt/spectacular no catálogo) | 🟡🔴 |
-| `[novo]` **django-ninja** | Maior alta do State of Django 2025; async-first, Pydantic v2, estilo FastAPI — **casa com seu histórico FastAPI** | 🟡 |
-| `[novo]` **GraphQL (Strawberry Django)** | Menção/alternativa (Graphene estagnou) | 🔴 |
+| Status | Tópico | Onde está | Nível |
+| --- | --- | --- | --- |
+| ✅ | `[novo]` **DRF a fundo** | `docs/advanced/drf-advanced.md` | 🟡🔴 |
+| ✅ | `[novo]` **django-ninja** | `docs/libs/django-ninja.md` | 🟡 |
+| ✅ | `[novo]` **GraphQL (Strawberry Django)** | `docs/libs/graphql.md` | 🔴 |
 
 ## P4 — Frontend / UI
 
-| Tópico | Por quê | Nível |
-| --- | --- | --- |
-| `[plan]` **UI/estilização** (Bootstrap/Tailwind/**crispy-forms**+crispy-bootstrap5) | Deixar o projeto "bonito" | 🟢🟡 |
-| `[plan]` **HTMX/Alpine** + `[6.0]` partials + `[novo]` **django-cotton/components** | Dinamismo sem SPA; componentes | 🟡 |
-| `[novo]` **django-tables2** | Tabelas HTML declarativas (casa com django-filter) | 🟡 |
-| `[novo]` **django-unfold** (admin 2026, Tailwind) | Tema de admin moderno padrão em 2026 | 🟡 |
-| `[novo]` **WYSIWYG** (tinymce/ckeditor-5/summernote) + **django-vite/webpack-loader** | Rich text + bundlers JS | 🟢🟡 |
+| Status | Tópico | Onde está | Nível |
+| --- | --- | --- | --- |
+| ✅ | `[plan]` **UI/estilização** (Bootstrap/Tailwind/**crispy-forms**+crispy-bootstrap5) | `docs/frontend/styling.md` | 🟢🟡 |
+| ✅ | `[plan]` **HTMX/Alpine** + `[6.0]` partials | `docs/frontend/htmx.md`, `docs/referencia/template-partials.md` | 🟡 |
+| ⏳ | `[novo]` **django-cotton / django-components** (componentes de template) | Ainda sem seção dedicada | 🟡 |
+| ✅ | `[novo]` **django-tables2** | `docs/libs/ui-libs.md` | 🟡 |
+| ✅ | `[novo]` **django-unfold** (admin 2026, Tailwind) | `docs/libs/ui-libs.md` | 🟡 |
+| ✅ | `[novo]` **WYSIWYG** (tinymce/ckeditor-5/summernote) + **django-vite/webpack-loader** | `docs/libs/ui-libs.md` | 🟢🟡 |
 
-## P5 — Observabilidade / Ops (hoje inexistente)
+## P5 — Observabilidade / Ops
 
-| Tópico | Por quê | Nível |
-| --- | --- | --- |
-| `[novo]` **Sentry** (sentry-sdk) | Error tracking #1 em produção | 🟢🟡 |
-| `[novo]` **structlog** | Logging estruturado JSON (padrão moderno) | 🟡 |
-| `[novo]` **django-prometheus / OpenTelemetry** | Métricas/traces p/ Grafana; auto-instrumentação | 🟡🔴 |
-| `[novo]` **django-health-check** | Probes readiness/liveness (k8s/LB) | 🟡 |
-| `[novo]` **django-silk** (profiling) + `[plan]` **feature flags** (waffle) | Perf profiling + rollout gradual | 🟡 |
+| Status | Tópico | Onde está | Nível |
+| --- | --- | --- | --- |
+| ✅ | `[novo]` **Sentry** (sentry-sdk) | `docs/referencia/observability.md` | 🟢🟡 |
+| ✅ | `[novo]` **structlog** | `docs/referencia/observability.md` | 🟡 |
+| ✅ | `[novo]` **django-prometheus / OpenTelemetry** | `docs/referencia/observability.md` | 🟡🔴 |
+| ✅ | `[novo]` **django-health-check** | `docs/referencia/observability.md` | 🟡 |
+| ✅ | `[novo]` **django-silk** (profiling) + `[plan]` **feature flags** (waffle) | `docs/referencia/observability.md`, `docs/referencia/real-world-patterns.md` | 🟡 |
 
 ## P6 — Integrações e recursos
 
-| Tópico | Por quê | Nível |
-| --- | --- | --- |
-| `[plan]` **Consumir APIs externas** (requests/httpx sync+async) | Integrações; timeouts/retries | 🟡 |
-| `[novo]` **Pagamentos/Stripe** (checkout, webhooks) | Capstone comum de e-commerce | 🟡🔴 |
-| `[plan]` **Relatórios PDF** (WeasyPrint) + `[novo]` **CSV output** | Geração de arquivos (`howto/outputting-csv`) | 🟡 |
-| `[plan]` **Scraping com Selenium** | Coleta de dados; headless | 🟡 |
-| `[novo]` **File uploads a fundo + conditional GET/ETag** | Upload handlers, limites; cache condicional | 🟡 |
+| Status | Tópico | Onde está | Nível |
+| --- | --- | --- | --- |
+| ✅ | `[plan]` **Consumir APIs externas** (requests/httpx sync+async) | `docs/referencia/external-apis.md` | 🟡 |
+| ✅ | `[novo]` **Pagamentos/Stripe** (checkout, webhooks) | `docs/libs/payments-stripe.md` | 🟡🔴 |
+| ✅ | `[plan]` **Relatórios PDF** (WeasyPrint) + `[novo]` **CSV output** | `docs/referencia/file-generation.md` | 🟡 |
+| ✅ | `[plan]` **Scraping com Selenium** | `docs/libs/scraping-selenium.md` | 🟡 |
+| ✅ | `[novo]` **File uploads a fundo + conditional GET/ETag** | `docs/referencia/file-uploads.md` | 🟡 |
 
 ## P7 — Qualidade e entrega
 
-| Tópico | Por quê | Nível |
-| --- | --- | --- |
-| `[plan]` **Aprofundar testes** | model_bakery/factory_boy, faker, freezegun, responses; testar DRF/Celery/Channels; cobertura | 🟡 |
-| `[plan]` **Playwright E2E** | Validar automações no navegador | 🟡 |
-| `[novo]` **pre-commit + CI/CD (ensinar)** | Hooks ruff/mypy; GitHub Actions matrizes (py×django), Dependabot/Renovate | 🟢🟡 |
-| `[novo]` **Deploy PaaS** (Fly/Railway/Render) + Granian (menção) + k8s/secrets | Receitas concretas além do Docker genérico | 🟡🔴 |
+| Status | Tópico | Onde está | Nível |
+| --- | --- | --- | --- |
+| ✅ | `[plan]` **Aprofundar testes** | `docs/advanced/testing-advanced.md` | 🟡 |
+| ✅ | `[plan]` **Playwright E2E** | `docs/advanced/e2e-playwright.md` | 🟡 |
+| ✅ | `[novo]` **pre-commit + CI/CD (ensinar)** | `docs/sobre/ci-cd.md` | 🟢🟡 |
+| ✅ | `[novo]` **Deploy PaaS** (Fly/Railway/Render) + Granian (menção) + k8s/secrets | `docs/referencia/deploy-paas.md` | 🟡🔴 |
 
 ## P8 — Pedagógico / polimento
 
-| Tópico | Por quê | Nível |
-| --- | --- | --- |
-| `[novo]` **Capstone "projeto real fim-a-fim"** | Fio condutor que amarra tudo (modelo Vincent) | 🟡 |
-| `[plan]` **Aprofundar HTML/CSS/JS** | Base mais rica | 🟢 |
-| `[plan]` **Imagens nos exemplos visuais** | Screenshots renderizados (Playwright) com legenda | 🟢 |
-| `[plan]` **Padrões do mundo real** | service layer, soft-delete/audit, multi-tenancy | 🔴 |
+| Status | Tópico | Onde está | Nível |
+| --- | --- | --- | --- |
+| ✅ | `[novo]` **Capstone "projeto real fim-a-fim"** | `docs/advanced/capstone.md` | 🟡 |
+| ✅ | `[plan]` **Aprofundar HTML/CSS/JS** | `docs/frontend/html.md`, `css.md`, `javascript.md` | 🟢 |
+| ⏳ | `[plan]` **Imagens nos exemplos visuais** (screenshots renderizados via Playwright com legenda) | Ainda sem imagens em `docs/` | 🟢 |
+| ✅ | `[plan]` **Padrões do mundo real** | `docs/referencia/real-world-patterns.md` | 🔴 |
 
 ---
 
-## Ordem sugerida de implementação
+## O que ainda falta
 
-1. **P0** (novidades 6.0) — diferencial imediato, mantém o guia atual.
-2. **P1** (fundamentos ausentes) — maior valor didático; todo mundo precisa.
-3. **P3 django-ninja** + **P5 Sentry/observabilidade** — lacunas modernas de alto impacto.
-4. **P2/P4/P6/P7** conforme interesse.
-5. **P8 capstone** por último — amarra o guia inteiro.
-
-Cada item vira 1+ página bilíngue (PT+EN), estilo do guia (analogia + caso de uso →
-possibilidades + recap + link oficial), com exemplos rodáveis quando fizer sentido.
+1. **P4 — `django-cotton` / `django-components`**: adicionar seção/exemplo de componentes de template reutilizáveis (ex.: em `docs/frontend/htmx.md` ou `docs/libs/ui-libs.md`).
+2. **P8 — Imagens nos exemplos visuais**: capturar screenshots renderizados (Playwright) das páginas do blog de exemplo e embutir com legenda nas páginas visuais.
 
 ## Fontes
 
