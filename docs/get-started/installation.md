@@ -165,6 +165,11 @@ Abra **<http://127.0.0.1:8000/>**. Você deve ver a página de boas-vindas do
 Django, com um foguete decolando: *"The install worked successfully!
 Congratulations!"* 🚀
 
+<figure markdown="span">
+  ![Página de boas-vindas do Django com um foguete](../img/django-welcome.png){ loading=lazy }
+  <figcaption>É esta a tela que você deve ver em <code>http://127.0.0.1:8000/</code>.</figcaption>
+</figure>
+
 !!! check "Se apareceu o foguete"
     Seu Python, seu ambiente virtual, o Django e o servidor de desenvolvimento
     estão todos funcionando. Essa é a base de tudo que vem a seguir.

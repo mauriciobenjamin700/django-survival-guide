@@ -459,6 +459,11 @@ Start the server and open **<http://127.0.0.1:8000/api/>** — the `DefaultRoute
 ships a **browsable API** right in the browser, with a POST form and a login
 button. It is the quickest way to test writes without fighting tokens.
 
+<figure markdown="span">
+  ![DRF browsable API showing the tag list](../img/drf-browsable-api.png){ loading=lazy }
+  <figcaption>The browsable API at <code>/api/tags/</code>: JSON, headers and pagination on one screen.</figcaption>
+</figure>
+
 From the command line, reading is public:
 
 ```bash

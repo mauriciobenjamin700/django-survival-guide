@@ -104,6 +104,11 @@ E cada página **estende** o base e preenche os blocos:
 - **`{{ post.get_absolute_url }}`** — chamamos o método do modelo direto no
   template (sem parênteses).
 
+<figure markdown="span">
+  ![Lista de posts renderizada a partir do template](../img/blog-post-list.png){ loading=lazy }
+  <figcaption>O resultado no blog de exemplo: cabeçalho vindo do <code>base.html</code>, cards vindos do <code>{% for %}</code>. O template completo também tem CSS, tags e tempo de leitura.</figcaption>
+</figure>
+
 !!! info "Templates chamam métodos sem parênteses"
     `{{ post.get_absolute_url }}` executa o método. A linguagem de templates
     resolve atributo → item de dicionário → método, automaticamente. Você **não**

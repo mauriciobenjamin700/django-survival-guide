@@ -29,6 +29,11 @@ heading", "this is a paragraph".
 
 Save it as `index.html`, open it in the browser — it works, with no server at all.
 
+<figure markdown="span">
+  ![Page with a heading and a paragraph](../img/html-first-page.png){ loading=lazy }
+  <figcaption>The result: with no CSS, the browser uses its own default style.</figcaption>
+</figure>
+
 - **`<!doctype html>`** — announces "this is modern HTML".
 - **`<html lang="en">`** — the root; `lang` helps screen readers and Google.
 - **`<head>`** — information **about** the page (it doesn't show in the body): title,
@@ -129,6 +134,11 @@ This is the piece that talks to Django the most — it's how the user types in a
   <button type="submit">Send</button>
 </form>
 ```
+
+<figure markdown="span">
+  ![Form with name, email, message and a Send button](../img/html-form.png){ loading=lazy }
+  <figcaption>It works, but the fields sit in a row. Fixing that is the job of <a href="../css/">CSS</a>.</figcaption>
+</figure>
 
 - **`action`** — where to send it (a Django URL).
 - **`method`** — `get` (data in the URL, for searches) or `post` (data in the body,

@@ -74,6 +74,11 @@ LOGOUT_REDIRECT_URL: str = "blog:post-list"    # (3)!
 2. Where to go after logging in successfully.
 3. Where to go after logging out.
 
+<figure markdown="span">
+  ![Login screen showing an invalid password error](../img/blog-login-error.png){ loading=lazy }
+  <figcaption>Wrong password? <code>LoginView</code> returns the form with the error message, with no Python written by you.</figcaption>
+</figure>
+
 ## Protecting views: `LoginRequiredMixin`
 
 Since we use class-based views, we protect them with a **mixin** — composition,

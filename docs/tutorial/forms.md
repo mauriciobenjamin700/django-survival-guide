@@ -99,6 +99,11 @@ class PostCreateView(AuthorPostMixin, CreateView):
   widget e mensagens de erro. Existem `as_ul`, `as_table`, ou renderização
   campo a campo (`{{ form.body }}`) para controle total.
 
+<figure markdown="span">
+  ![Página de um post com o formulário de comentário](../img/blog-post-detail.png){ loading=lazy }
+  <figcaption>Três campos, com label e tudo, saídos de um único <code>form.as_p</code> no blog de exemplo.</figcaption>
+</figure>
+
 ## CSRF: a proteção que você não pode esquecer
 
 O Django bloqueia POSTs sem um **token CSRF** válido — defesa contra

@@ -29,6 +29,11 @@ programação; é **marcação**: você envolve o conteúdo em etiquetas que diz
 
 Salve como `index.html`, abra no navegador — funciona, sem servidor nenhum.
 
+<figure markdown="span">
+  ![Página com o título Olá, mundo! e um parágrafo](../img/html-first-page.png){ loading=lazy }
+  <figcaption>O resultado: sem CSS, o navegador usa o estilo padrão dele.</figcaption>
+</figure>
+
 - **`<!doctype html>`** — avisa "isto é HTML moderno".
 - **`<html lang="pt-br">`** — a raiz; `lang` ajuda leitores de tela e o Google.
 - **`<head>`** — informações **sobre** a página (não aparecem no corpo): título,
@@ -129,6 +134,11 @@ e **envia** informação.
   <button type="submit">Enviar</button>
 </form>
 ```
+
+<figure markdown="span">
+  ![Formulário com nome, e-mail, mensagem e botão Enviar](../img/html-form.png){ loading=lazy }
+  <figcaption>Funciona, mas os campos ficam em linha. Quem arruma isso é o <a href="../css/">CSS</a>.</figcaption>
+</figure>
 
 - **`action`** — para onde enviar (uma URL do Django).
 - **`method`** — `get` (dados na URL, para buscas) ou `post` (dados no corpo,

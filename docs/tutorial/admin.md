@@ -52,6 +52,11 @@ O que cada opção faz:
 | `autocomplete_fields` | Campo de busca em vez de dropdown gigante |
 | `date_hierarchy` | Navegação por data no topo |
 
+<figure markdown="span">
+  ![Listagem de posts no admin](../img/admin-post-list.png){ loading=lazy }
+  <figcaption>Cada opção na tela: colunas, filtros à direita, busca e datas no topo.</figcaption>
+</figure>
+
 !!! tip "`@admin.register` vs `admin.site.register`"
     As duas formas funcionam. Preferimos o **decorador** `@admin.register(Post)`
     porque deixa a classe de admin e o modelo que ela gerencia visualmente
@@ -78,6 +83,11 @@ class PostAdmin(admin.ModelAdmin):
 ```
 
 1. Agora a tela de um post mostra seus comentários logo abaixo.
+
+<figure markdown="span">
+  ![Comentários editáveis dentro da página do post](../img/admin-comment-inline.png){ loading=lazy }
+  <figcaption>O inline no fim da página do post. O exemplo completo também define <code>fields</code>.</figcaption>
+</figure>
 
 ## Ações em massa
 

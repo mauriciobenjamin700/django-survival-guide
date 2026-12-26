@@ -9,9 +9,7 @@ awesome-django).
 `[novo]` descoberto na pesquisa · níveis: 🟢 iniciante · 🟡 intermediário · 🔴 avançado ·
 status: ✅ coberto em `docs/` · ⏳ pendente.
 
-> **Auditoria (2026-12-26):** quase todo o roadmap já foi implementado em
-> `docs/`. Restam apenas **componentes via `django-cotton`/`django-components`**
-> (P4) e **screenshots renderizados com Playwright** (P8).
+> **Auditoria (2026-12-26):** todo o roadmap está coberto em `docs/`.
 
 ---
 
@@ -65,7 +63,7 @@ Citados por **todas** as fontes; antes ausentes ou rasos.
 | --- | --- | --- | --- |
 | ✅ | `[plan]` **UI/estilização** (Bootstrap/Tailwind/**crispy-forms**+crispy-bootstrap5) | `docs/frontend/styling.md` | 🟢🟡 |
 | ✅ | `[plan]` **HTMX/Alpine** + `[6.0]` partials | `docs/frontend/htmx.md`, `docs/referencia/template-partials.md` | 🟡 |
-| ⏳ | `[novo]` **django-cotton / django-components** (componentes de template) | Ainda sem seção dedicada | 🟡 |
+| ✅ | `[novo]` **django-cotton / django-components** (componentes de template) | `docs/libs/ui-libs.md` | 🟡 |
 | ✅ | `[novo]` **django-tables2** | `docs/libs/ui-libs.md` | 🟡 |
 | ✅ | `[novo]` **django-unfold** (admin 2026, Tailwind) | `docs/libs/ui-libs.md` | 🟡 |
 | ✅ | `[novo]` **WYSIWYG** (tinymce/ckeditor-5/summernote) + **django-vite/webpack-loader** | `docs/libs/ui-libs.md` | 🟢🟡 |
@@ -105,15 +103,10 @@ Citados por **todas** as fontes; antes ausentes ou rasos.
 | --- | --- | --- | --- |
 | ✅ | `[novo]` **Capstone "projeto real fim-a-fim"** | `docs/advanced/capstone.md` | 🟡 |
 | ✅ | `[plan]` **Aprofundar HTML/CSS/JS** | `docs/frontend/html.md`, `css.md`, `javascript.md` | 🟢 |
-| ⏳ | `[plan]` **Imagens nos exemplos visuais** (screenshots renderizados via Playwright com legenda) | Ainda sem imagens em `docs/` | 🟢 |
+| ✅ | `[plan]` **Imagens nos exemplos visuais** (screenshots renderizados via Playwright com legenda) | `docs/img/`, `scripts/capture_screenshots.py` | 🟢 |
 | ✅ | `[plan]` **Padrões do mundo real** | `docs/referencia/real-world-patterns.md` | 🔴 |
 
 ---
-
-## O que ainda falta
-
-1. **P4 — `django-cotton` / `django-components`**: adicionar seção/exemplo de componentes de template reutilizáveis (ex.: em `docs/frontend/htmx.md` ou `docs/libs/ui-libs.md`).
-2. **P8 — Imagens nos exemplos visuais**: capturar screenshots renderizados (Playwright) das páginas do blog de exemplo e embutir com legenda nas páginas visuais.
 
 ## Fontes
 

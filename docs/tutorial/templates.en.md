@@ -104,6 +104,11 @@ And each page **extends** the base and fills in the blocks:
 - **`{{ post.get_absolute_url }}`** — we call the model's method directly in the
   template (without parentheses).
 
+<figure markdown="span">
+  ![Post list rendered from the template](../img/blog-post-list.png){ loading=lazy }
+  <figcaption>The result in the example blog: header from <code>base.html</code>, cards from the <code>{% for %}</code>. The full template also has CSS, tags and reading time.</figcaption>
+</figure>
+
 !!! info "Templates call methods without parentheses"
     `{{ post.get_absolute_url }}` executes the method. The template language
     resolves attribute → dictionary item → method, automatically. You do **not**

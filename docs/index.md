@@ -64,6 +64,11 @@ Post >── Author           (cada post tem um autor)
 Post >──< Tag             (posts e tags: muitos-para-muitos)
 ```
 
+<figure markdown="span">
+  ![Página inicial do blog, com tags e quatro posts em cards](img/blog-post-list.png){ loading=lazy }
+  <figcaption>O blog de exemplo rodando: tags no topo e os posts mais recentes.</figcaption>
+</figure>
+
 Todo o código vive na pasta [`example/`](https://github.com/mauriciobenjamin700/django-survival-guide/tree/main/example)
 do repositório e **roda de verdade** — nada de trechos soltos.
 

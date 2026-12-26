@@ -19,6 +19,7 @@ uv sync --all-groups          # app + dev + docs + prod
 | Tests | `make test` (or `uv run pytest`) |
 | Docs locally | `make docs-serve` |
 | Build docs (strict) | `make docs-build` |
+| Recapture the docs images | `make docs-screenshots` |
 | All gates | `make check` (lint + docs + types + tests) |
 | Imports in doc blocks | `make docs-lint` (fix with `make docs-fix`) |
 

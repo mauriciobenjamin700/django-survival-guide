@@ -65,6 +65,11 @@ Post >── Author           (each post has an author)
 Post >──< Tag             (posts and tags: many-to-many)
 ```
 
+<figure markdown="span">
+  ![Blog home page with tags and four posts in cards](img/blog-post-list.png){ loading=lazy }
+  <figcaption>The example blog running: tags on top and the latest posts.</figcaption>
+</figure>
+
 All the code lives in the repository's [`example/`](https://github.com/mauriciobenjamin700/django-survival-guide/tree/main/example)
 folder and **actually runs** — no loose snippets.
 

@@ -52,6 +52,11 @@ What each option does:
 | `autocomplete_fields` | A search field instead of a giant dropdown |
 | `date_hierarchy` | Date navigation at the top |
 
+<figure markdown="span">
+  ![Post listing in the admin](../img/admin-post-list.png){ loading=lazy }
+  <figcaption>Every option on screen: columns, filters on the right, search and dates on top.</figcaption>
+</figure>
+
 !!! tip "`@admin.register` vs `admin.site.register`"
     Both forms work. We prefer the **decorator** `@admin.register(Post)`
     because it keeps the admin class and the model it manages visually
@@ -78,6 +83,11 @@ class PostAdmin(admin.ModelAdmin):
 ```
 
 1. Now the post's screen shows its comments right below.
+
+<figure markdown="span">
+  ![Comments editable inside the post page](../img/admin-comment-inline.png){ loading=lazy }
+  <figcaption>The inline at the bottom of the post page. The full example also sets <code>fields</code>.</figcaption>
+</figure>
 
 ## Bulk actions
 

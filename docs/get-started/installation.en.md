@@ -165,6 +165,11 @@ uv run python manage.py runserver
 Open **<http://127.0.0.1:8000/>**. You should see Django's welcome page, with a
 rocket taking off: *"The install worked successfully! Congratulations!"* 🚀
 
+<figure markdown="span">
+  ![Django welcome page with a rocket](../img/django-welcome.png){ loading=lazy }
+  <figcaption>This is the screen you should see at <code>http://127.0.0.1:8000/</code>.</figcaption>
+</figure>
+
 !!! check "If the rocket showed up"
     Your Python, your virtual environment, Django, and the development server
     are all working. That's the foundation for everything that follows.

@@ -1,10 +1,10 @@
-.PHONY: help install docs-serve docs-build docs-deploy docs-lint docs-fix imports run migrate seed test lint format fix type check
+.PHONY: help install docs-serve docs-build docs-deploy docs-lint docs-fix docs-screenshots imports run migrate seed test lint format fix type check
 
 PORT ?= 8000
 
 help:  ## Lista os comandos disponíveis
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
-		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
+		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-17s\033[0m %s\n", $$1, $$2}'
 
 install:  ## Instala dependências (app + docs + dev)
 	uv sync --all-groups
@@ -26,6 +26,10 @@ docs-lint:  ## Confere a ordem dos imports nos blocos de código da doc
 
 docs-fix:  ## Ordena os imports nos blocos de código da doc
 	uv run python scripts/check_doc_blocks.py --fix
+
+docs-screenshots:  ## Recaptura as imagens de docs/img com Playwright
+	uv run --with playwright playwright install chromium
+	uv run --with playwright python scripts/capture_screenshots.py
 
 run:  ## Sobe o servidor Django (use PORT=8001 para trocar a porta)
 	cd example && uv run python manage.py runserver $(PORT)

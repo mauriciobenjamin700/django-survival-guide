@@ -74,6 +74,11 @@ LOGOUT_REDIRECT_URL: str = "blog:post-list"    # (3)!
 2. Para onde ir depois de logar com sucesso.
 3. Para onde ir depois de deslogar.
 
+<figure markdown="span">
+  ![Tela de login mostrando erro de senha inválida](../img/blog-login-error.png){ loading=lazy }
+  <figcaption>Senha errada? A <code>LoginView</code> devolve o formulário com a mensagem de erro, sem você escrever nada em Python.</figcaption>
+</figure>
+
 ## Protegendo views: `LoginRequiredMixin`
 
 Como usamos views baseadas em classe, protegemos com um **mixin** — composição,

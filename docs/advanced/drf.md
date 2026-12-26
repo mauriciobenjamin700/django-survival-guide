@@ -457,6 +457,11 @@ Suba o servidor e abra **<http://127.0.0.1:8000/api/>** — o `DefaultRouter`
 traz uma **API navegável** no próprio navegador, com formulário de POST e botão
 de login. É o jeito mais rápido de testar escrita sem lutar com token.
 
+<figure markdown="span">
+  ![API navegável do DRF exibindo a lista de tags](../img/drf-browsable-api.png){ loading=lazy }
+  <figcaption>A API navegável em <code>/api/tags/</code>: o JSON, os cabeçalhos e a paginação na mesma tela.</figcaption>
+</figure>
+
 Via linha de comando, leitura é pública:
 
 ```bash

@@ -7,7 +7,7 @@ Instructions for AI coding agents contributing to **Django Survival Guide**.
 - `docs/` — Bilingual MkDocs Material guide (PT-BR default `page.md` + English `page.en.md`).
 - `example/` — Runnable Django 6 + DRF blog app taught across the guide (`config/`, `apps/blog/`, `apps/accounts/`, `apps/core/`).
 - `example_async/` — Standalone async Django example referenced by the async pages.
-- `scripts/` — Repository tooling (`check_doc_blocks.py`, `build_llms_txt.py`).
+- `scripts/` — Repository tooling (`check_doc_blocks.py`, `build_llms_txt.py`, `capture_screenshots.py`).
 - `mkdocs.yml` — Site configuration, `nav:`, and `nav_translations:` (under `i18n` → `en`).
 
 ## Setup and quality gates
@@ -28,6 +28,7 @@ Both `make check` and `make docs-build` must pass cleanly before committing.
 - Follow the FastAPI/tiangolo didactic style: short intro, `!!! quote "Pensa como criança 🧒"` / `"Think like a child 🧒"`, use case, complete runnable examples, admonitions, and `## Recap`.
 - Code blocks must be complete, include imports, and pass import sorting (`make docs-lint`; autofix with `make docs-fix`).
 - Python code uses double quotes, full type annotations, Google-style docstrings **in English**, and no inline comments (except a leading `# path/to/file.py` header comment).
+- Images in `docs/img/` are generated: never edit them by hand, run `make docs-screenshots` after changing the example's templates. A localized image adds the `.en` suffix (`name.en.png`) and is still linked as `name.png`.
 
 ## Privacy
 
